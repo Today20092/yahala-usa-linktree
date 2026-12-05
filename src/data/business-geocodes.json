@@ -3098,5 +3098,38 @@
       "-82.9818572",
       "-82.9783081"
     ]
-  }
+  },
+  "111 Church St NW, Vienna, VA 22180": {
+    "place_id": 348475189,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "way",
+    "osm_id": 1053188180,
+    "lat": "38.9020965",
+    "lon": "-77.2670302",
+    "category": "building",
+    "type": "retail",
+    "place_rank": 30,
+    "importance": 0.00005413977264052823,
+    "addresstype": "building",
+    "name": "",
+    "display_name": "111, Church Street Northwest, Vienna, Fairfax County, Virginia, 22180, United States",
+    "address": {
+      "house_number": "111",
+      "road": "Church Street Northwest",
+      "town": "Vienna",
+      "county": "Fairfax County",
+      "state": "Virginia",
+      "ISO3166-2-lvl4": "US-VA",
+      "postcode": "22180",
+      "country": "United States",
+      "country_code": "us"
+    },
+    "boundingbox": [
+      "38.9018867",
+      "38.9022985",
+      "-77.2672731",
+      "-77.2667852"
+    ]
+  },
+  "910 Bergen Ave, Suite 203, Jersey City, NJ 07306": null
 }

@@ -913,5 +913,26 @@
     "longitude": -83.0062746,
     "city": "Warren",
     "state": "Michigan"
+  },
+  "And Brooklyn, New York": {
+    "query": "And Brooklyn, New York",
+    "latitude": 40.7119649,
+    "longitude": -73.9386824,
+    "city": "New York",
+    "state": "New York"
+  },
+  "Vienna, Virginia": {
+    "query": "Vienna, Virginia",
+    "latitude": 38.9013729,
+    "longitude": -77.2651762,
+    "city": "Vienna",
+    "state": "Virginia"
+  },
+  "Near Paterson, New Jersey": {
+    "query": "Near Paterson, New Jersey",
+    "latitude": 40.7671361,
+    "longitude": -74.0431611,
+    "city": "North Bergen",
+    "state": "New Jersey"
   }
 }
