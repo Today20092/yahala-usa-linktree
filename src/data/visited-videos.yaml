@@ -2,6 +2,21 @@
 # State-only videos appear in every visited city for that state.
 # City videos appear only in the matching city drawer.
 videos:
+  - videoId: Iz7zGCOChtw
+    state: "New York"
+    city: "New York"
+  - videoId: 5WB_lZOFnAw
+    state: "Virginia"
+    city: "Vienna"
+  - videoId: TAfLoNVMrnQ
+    state: "New Jersey"
+    city: "Paterson"
+  - videoId: Scs_GLwk0Is
+    state: "North Carolina"
+    city: "Raleigh"
+  - videoId: XATNRKFWXbk
+    state: "New Jersey"
+    city: "North Bergen"
   - videoId: SG-LUadJN6g
     state: "Michigan"
     city: "Dearborn"
@@ -78,7 +93,7 @@ videos:
     state: "Michigan"
     city: "Dearborn"
   - videoId: kllekzPuZkE
-    state: ""
+    state: "Indiana"
     city: ""
   - videoId: r0DeNDBfx_I
     state: "Illinois"
