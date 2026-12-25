@@ -59,7 +59,7 @@ For example, `pnpm run test:visited-map` checks map behavior without running the
 - Inspect, read logs, or stop either server with `pnpm run astro <dev|preview> <status|logs|stop>`. Reuse the server recorded in `.astro/dev.json` or `.astro/preview.json`; after dependency upgrades, restart it before verification.
 - Use `--json` for machine-readable logs. Inspect server logs when verifying runtime behavior.
 - When changing server lifecycle or logging configuration, consult [Astro's AI workflow](https://docs.astro.build/en/guides/build-with-ai/) and [CLI reference](https://docs.astro.build/en/reference/cli/). Local Astro preview and the Cloudflare development Worker are separate targets.
-- When upgrading TypeScript, first check `@astrojs/check` peer compatibility. Keep TypeScript 6 until the checker supports TypeScript 7's compiler API changes.
+- `pnpm run check` type-checks with `tsrs` and `@astrojs/ts-content-mapper`. Keep `typescript@6` while `typescript-eslint` needs it. `patches/` turns off type checking in two `astro-seo` files; redo the patch when `astro-seo` is upgraded.
 
 ## Large outputs and session recovery
 

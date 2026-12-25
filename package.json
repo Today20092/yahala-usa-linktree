@@ -42,7 +42,7 @@
     "astro": "astro",
     "test:branch-workflow": "node scripts/test-branch-workflow.mjs",
     "test:dependabot": "node scripts/test-dependabot-automation.mjs",
-    "check": "astro check"
+    "check": "astro sync && tsrs --noEmit --runExternalCode"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -71,7 +71,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.65.1",
     "@types/geojson": "^7946.0.16",
@@ -86,6 +86,7 @@
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "shadcn": "^4.23.0",
+    "tsrs": "^7.1.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vite": "8.3.8",
