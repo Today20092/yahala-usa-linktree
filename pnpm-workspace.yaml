@@ -3,3 +3,7 @@ allowBuilds:
   workerd: true
 overrides:
   '@emnapi/runtime': 1.11.3
+  # astro2tsx (the .astro type-check mapper) asks for a 2.0 prerelease core, which cannot load with the 1.x runtime above.
+  '@astrojs/astro2tsx>@emnapi/core': 1.11.3
+patchedDependencies:
+  astro-seo@1.2.0: patches/astro-seo@1.2.0.patch
