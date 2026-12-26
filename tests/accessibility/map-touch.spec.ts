@@ -25,6 +25,8 @@ async function gesture(
     })
     await page.evaluate(() => new Promise(requestAnimationFrame))
   }
+  // MapLibre moves the map again after a quick release (it reads the last 160 ms), so hold still first.
+  await page.waitForTimeout(250)
   await session.send('Input.dispatchTouchEvent', {
     type: 'touchEnd',
     touchPoints: [],
