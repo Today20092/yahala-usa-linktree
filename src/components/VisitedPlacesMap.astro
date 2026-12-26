@@ -11,7 +11,21 @@ type Props = {
 
 const { visitedPlaces } = Astro.props
 const stories = buildStories(visitedPlaces)
-const mapPlaces = buildStoryMapPlaces(visitedPlaces.mapPlaces ?? [], stories)
+// Serialized into the page HTML: only business popups list their stories.
+const mapPlaces = buildStoryMapPlaces(
+  visitedPlaces.mapPlaces ?? [],
+  stories,
+).map((place) => ({
+  ...place,
+  stories:
+    place.kind === 'business'
+      ? place.stories.map(({ videoId, url, title }) => ({
+          videoId,
+          url,
+          title,
+        }))
+      : [],
+}))
 ---
 
 {visitedPlaces.places?.length > 0 && (

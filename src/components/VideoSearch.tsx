@@ -27,7 +27,7 @@ import type {
 import {
   youtubeThumbnailFallbackUrl,
   getYoutubeVideoId,
-} from '@/lib/youtube-videos'
+} from '@/lib/youtube-video-id.js'
 
 type Props = {
   copy: VideoSearchCopy

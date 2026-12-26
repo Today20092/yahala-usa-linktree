@@ -17,14 +17,6 @@ export type Story = CityVideo & {
   businessLocation?: BusinessLocation
 }
 
-export const storyBrowserHref = (state?: string, city?: string) => {
-  const params = new URLSearchParams()
-  if (state) params.set('state', state)
-  if (state && city) params.set('city', city)
-  const query = params.toString()
-  return `/stories${query ? `?${query}` : ''}`
-}
-
 export const buildStories = (visitedPlaces: VisitedPlaces): Story[] => {
   const locatedStories = (visitedPlaces.stateGroups ?? []).flatMap((group) => [
     ...group.stateVideos.map((video) => ({
@@ -54,12 +46,6 @@ export const buildStories = (visitedPlaces: VisitedPlaces): Story[] => {
 
   return sortVideosByPublishedDate(
     [...locatedStories, ...unassignedStories]
-      .map((story) => ({
-        ...story,
-        businessLocation: (
-          businessLocations as Record<string, BusinessLocation>
-        )[story.videoId ?? ''],
-      }))
       .filter((story) => {
         const video = story.videoId && youtubeVideosById[story.videoId]
         return (
@@ -67,6 +53,31 @@ export const buildStories = (visitedPlaces: VisitedPlaces): Story[] => {
           video.isShort === false &&
           !(video.width && video.height && video.width <= video.height)
         )
-      }),
+      })
+      // Stories are serialized into the page HTML: keep only the fields the UI reads.
+      .map(
+        ({
+          videoId,
+          url,
+          title,
+          thumbnail,
+          published,
+          state,
+          city,
+          location,
+        }: Story) => ({
+          videoId,
+          url,
+          title,
+          thumbnail,
+          published,
+          state,
+          city,
+          location,
+          businessLocation: (
+            businessLocations as Record<string, BusinessLocation>
+          )[videoId ?? ''],
+        }),
+      ),
   )
 }

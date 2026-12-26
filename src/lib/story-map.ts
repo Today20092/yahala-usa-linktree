@@ -6,7 +6,7 @@ export type StoryMapPlace = VisitedMapPlace & {
   kind: 'business' | 'city'
   address?: string
   storyCount: number
-  stories: Story[]
+  stories: Pick<Story, 'videoId' | 'url' | 'title'>[]
 }
 
 const validCoordinates = (latitude: number, longitude: number) =>

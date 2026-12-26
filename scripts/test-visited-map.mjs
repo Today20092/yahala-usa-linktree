@@ -138,6 +138,7 @@ if (youtubeVideos['7lPoSEkcd18']?.isShort !== true) {
 const catalog = {
   landscape: {
     videoId: 'landscape',
+    description: 'Long catalog text',
     isShort: false,
     width: 1920,
     height: 1080,
@@ -191,6 +192,10 @@ assert.deepEqual(
     .map((video) => video.videoId)
     .sort(),
   ['landscape', 'regular'],
+)
+assert.ok(
+  buildStories(places).every((story) => !('description' in story)),
+  'Stories are serialized into page HTML and must not carry unused catalog fields',
 )
 for (const id of ['vDtTkpHzg18', 'WFRFSj-kioo', 'rrdjvuYfXFc', 'jdM-uQmte7g']) {
   assert.equal(
