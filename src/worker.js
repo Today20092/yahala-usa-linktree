@@ -45,7 +45,8 @@ const withSecurityHeaders = (response) => {
     headers.set(header, value)
   })
   headers.set('Content-Security-Policy', createContentSecurityPolicy(nonce))
-  if (contentType.includes('text/html'))
+  // _headers also marks a missing /_astro/ file immutable; never let a browser keep that 404.
+  if (contentType.includes('text/html') || response.status === 404)
     headers.set('Cache-Control', 'no-store')
 
   const securedResponse = new Response(response.body, {

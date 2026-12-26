@@ -2,7 +2,7 @@ import { MapPin } from 'lucide-react'
 import * as React from 'react'
 
 import type { VisitedStateGroup } from '@/lib/site-config'
-import { storyBrowserHref } from '@/lib/story-browser'
+import { storyBrowserHref } from '@/lib/story-browser-href'
 import { SearchableSelect } from '@/components/ui/searchable-select'
 import { Button } from '@/components/ui/button'
 
