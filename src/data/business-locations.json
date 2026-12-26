@@ -502,5 +502,17 @@
     "address": "7030 Centennial Drive, Tinley Park, IL 60477",
     "latitude": 41.5976946,
     "longitude": -87.7916764
+  },
+  "0tqJYMVFV6E": {
+    "name": "1061 Main St, Paterson, NJ 07503",
+    "address": "1061 Main St, Paterson, NJ 07503",
+    "latitude": 40.8921237,
+    "longitude": -74.156889
+  },
+  "bUxg9Lch_CA": {
+    "name": "Badran Tax",
+    "address": "251 Powers St, New Brunswick, NJ 08901",
+    "latitude": 40.4852169,
+    "longitude": -74.4532406
   }
 }
