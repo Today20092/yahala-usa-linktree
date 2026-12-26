@@ -13,7 +13,7 @@ import {
 } from './ui/map'
 import { Button } from './ui/button'
 import type { StoryMapPlace } from '@/lib/story-map'
-import { storyBrowserHref } from '@/lib/story-browser'
+import { storyBrowserHref } from '@/lib/story-browser-href'
 
 type Props = {
   places: StoryMapPlace[]

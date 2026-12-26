@@ -4,7 +4,7 @@
 
 import type * as MapLibreGL from 'maplibre-gl'
 import type { PopupOptions, MarkerOptions } from 'maplibre-gl'
-import 'maplibre-gl/dist/maplibre-gl.css'
+import mapStylesUrl from 'maplibre-gl/dist/maplibre-gl.css?url'
 import mapWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type * as GeoJSON from 'geojson'
 import {
@@ -466,6 +466,8 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
 
   return (
     <MapContext.Provider value={contextValue}>
+      {/* A plain CSS import would block first paint on every page with a map. */}
+      <link rel="stylesheet" href={mapStylesUrl} precedence="default" />
       <div
         ref={containerRef}
         className={cn('relative h-full w-full', className)}
