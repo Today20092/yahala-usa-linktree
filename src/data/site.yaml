@@ -58,7 +58,7 @@ analytics:
 socialLinks:
   - id: youtube
     url: https://www.youtube.com/channel/UC26OIuJ19EH6HF6uRJ-N_2A
-    icon: simple-icons:youtube
+    icon: youtube
     label: Ya Hala YouTube
     color: var(--social-youtube)
     color2: var(--social-youtube-2)
@@ -68,7 +68,7 @@ socialLinks:
     darkColor3: var(--social-youtube-dark-3)
   - id: tiktok
     url: https://www.tiktok.com/@yahala.usa?_t=zt-8yso6coegid&_r=1
-    icon: simple-icons:tiktok
+    icon: tiktok
     label: Ya Hala TikTok
     color: var(--social-tiktok)
     color2: var(--social-tiktok-2)
@@ -78,7 +78,7 @@ socialLinks:
     darkColor3: var(--social-tiktok-dark-3)
   - id: instagram
     url: https://instagram.com/yahala_usa?igshid=YmMyMTA2M2Y=
-    icon: simple-icons:instagram
+    icon: instagram
     label: Ya Hala Instagram
     color: var(--social-instagram)
     color2: var(--social-instagram-2)
@@ -88,7 +88,7 @@ socialLinks:
     darkColor3: var(--social-instagram-dark-3)
   - id: facebook
     url: https://www.facebook.com/YaHala.USA/
-    icon: simple-icons:facebook
+    icon: facebook
     label: Ya Hala Facebook
     color: var(--social-facebook)
     color2: var(--social-facebook-2)
