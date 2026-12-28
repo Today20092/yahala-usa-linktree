@@ -52,6 +52,7 @@ assert.ok(html.includes('Recorded views, not unique viewers.'))
 const reach = html.match(/<aside\b[^>]*data-reach-card[\s\S]*?<\/aside>/)?.[0]
 assert.ok(reach, 'Home must render the view summary')
 const visibleReach = reach.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+assert.ok(visibleReach.includes('rounded counts from public videos'))
 const total = socialReach.items.reduce((sum, item) => sum + item.value, 0)
 assert.ok(
   visibleReach.includes(formatNumber(Math.floor(total / 1_000_000)) + 'M+'),
