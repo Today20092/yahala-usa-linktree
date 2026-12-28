@@ -679,17 +679,22 @@ socialReach:
   items:
     - platform: YouTube
       metric: Views
-      value: 35120264
-      updatedAt: '2026-11-11'
+      value: 35643933
+      periodStart: '2021-01-30'
+      updatedAt: '2026-12-26'
     - platform: TikTok
       metric: Views
       value: 28166560
     - platform: Instagram
       metric: Views
-      value: 25568075
+      value: 37136006
+      periodStart: '2025-01-01'
+      updatedAt: '2026-12-26'
     - platform: Facebook
       metric: Views
-      value: 79423446
+      value: 84175694
+      periodStart: '2025-01-01'
+      updatedAt: '2026-12-26'
 collaborationBrands:
   - name: Lipari Foods
     logo: /brands/lipari-foods.svg

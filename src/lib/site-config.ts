@@ -60,6 +60,7 @@ export type FeaturedEpisode = {
 }
 
 export type SocialReachItem = {
+  periodStart?: string
   platform: string
   metric: string
   value: number
