@@ -87,6 +87,10 @@ Before deploying, it is a good idea to:
 └── README.md
 ```
 
+## Social icons
+
+Use [favicons.page](https://github.com/peleda-app/favicons) for social platform marks. The SVGs in `src/icons/` come from `https://favicons.page/color/simple-icons/{slug}` (Simple Icons, CC0-1.0). Check for fallback responses, review the SVG, and replace the path fill with `currentColor` so each placement keeps its theme colors. Astro bundles these files locally.
+
 ## Notes
 
 - This is a polished landing page, not a full application.
