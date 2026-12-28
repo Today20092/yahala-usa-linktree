@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type SubmitEvent } from 'react'
+import { QueryClient, useQuery } from '@tanstack/react-query'
+import { useRef, useState, type SubmitEvent } from 'react'
 import {
   ArrowUpRightIcon,
   Clock3Icon,
@@ -111,23 +112,41 @@ function ResultCard({
 }
 
 export default function VideoSearch({ copy }: Props) {
-  const [available, setAvailable] = useState(false)
+  // Keep submitted searches in this island's memory only.
+  const [client] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 5 * 60_000,
+            retry: false,
+            refetchOnWindowFocus: false,
+          },
+        },
+      }),
+  )
   const [query, setQuery] = useState('')
   const [lastQuery, setLastQuery] = useState('')
+  const availability = useQuery(
+    {
+      queryKey: ['video-search', 'availability'],
+      queryFn: async ({ signal }) => {
+        const response = await fetch('/api/video-search/availability', {
+          signal,
+        })
+        if (!response.ok) return false
+        return (await response.json()).searchReady === true
+      },
+    },
+    client,
+  )
   const [results, setResults] = useState<VideoSearchResult[]>([])
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>(
     'idle',
   )
   const searchPending = useRef(false)
 
-  useEffect(() => {
-    fetch('/api/video-search/availability')
-      .then((response) => response.json())
-      .then((payload) => setAvailable(payload.searchReady === true))
-      .catch(() => setAvailable(false))
-  }, [])
-
-  if (!available) return null
+  if (!availability.data) return null
 
   const runSearch = async (searchQuery: string) => {
     const normalizedQuery = searchQuery.trim()
@@ -137,14 +156,29 @@ export default function VideoSearch({ copy }: Props) {
     setLastQuery(normalizedQuery)
     setStatus('loading')
     try {
-      const params = new URLSearchParams({
-        q: normalizedQuery,
-        limit: String(copy.resultLimit),
+      const matches = await client.fetchQuery({
+        queryKey: [
+          'video-search',
+          'results',
+          normalizedQuery,
+          copy.resultLimit,
+        ],
+        queryFn: async ({ signal }) => {
+          const params = new URLSearchParams({
+            q: normalizedQuery,
+            limit: String(copy.resultLimit),
+          })
+          const response = await fetch(`/api/video-search?${params}`, {
+            signal,
+          })
+          if (!response.ok) throw new Error('Search request failed')
+          const payload: VideoSearchResponse = await response.json()
+          if (!Array.isArray(payload.results))
+            throw new Error('Invalid search response')
+          return payload.results
+        },
       })
-      const response = await fetch(`/api/video-search?${params}`)
-      if (!response.ok) throw new Error('Search request failed')
-      const payload = (await response.json()) as VideoSearchResponse
-      setResults(payload.results)
+      setResults(matches)
       setStatus('done')
     } catch {
       setResults([])

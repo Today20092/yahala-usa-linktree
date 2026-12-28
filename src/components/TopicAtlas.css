@@ -1,0 +1,109 @@
+.topic-atlas {
+  position: relative;
+  width: 100%;
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each cluster is a container, so its label can depend on the cluster's size. */
+.topic-atlas > li {
+  position: absolute;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.topic-atlas > li:has(:hover, :focus-visible) {
+  z-index: 1;
+}
+
+.topic-atlas__cluster {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--primary) 7%, transparent);
+  color: var(--primary);
+  transition: background-color var(--dur-short) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.topic-atlas__dots {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition:
+    transform var(--dur-long) var(--ease-out),
+    opacity var(--dur-short) var(--ease-out);
+}
+
+/* The view box is centred on the cluster, so dots grow outward from its middle. */
+.topic-atlas__dots circle {
+  fill: currentColor;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: topic-atlas-bloom 720ms var(--ease-out) backwards;
+}
+
+@keyframes topic-atlas-bloom {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* Set by the section script: hold the bloom until the atlas is on screen. */
+.topic-atlas[data-waiting] circle {
+  animation-play-state: paused;
+}
+
+.topic-atlas__cluster:is(:hover, :focus-visible) {
+  background: color-mix(in oklch, var(--primary) 14%, transparent);
+}
+
+.topic-atlas__cluster:is(:hover, :focus-visible) .topic-atlas__dots {
+  transform: scale(1.07) rotate(14deg);
+}
+
+.topic-atlas__cluster:active .topic-atlas__dots {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .topic-atlas:has(.topic-atlas__cluster:hover)
+    .topic-atlas__cluster:not(:hover)
+    .topic-atlas__dots {
+    opacity: 0.35;
+  }
+}
+
+.topic-atlas__label {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  display: none;
+  width: max-content;
+  max-width: calc(100cqi + 1rem);
+  box-shadow: var(--elevation-2);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+@container (min-width: 5rem) {
+  .topic-atlas__label {
+    display: block;
+  }
+}
+
+.topic-atlas__cluster:is(:hover, :focus-visible) .topic-atlas__label {
+  display: block;
+  max-width: max(100cqi, 7rem);
+}
