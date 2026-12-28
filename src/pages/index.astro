@@ -21,6 +21,8 @@ import VideoSearch from '../components/VideoSearch'
 import SocialLinkButton from '../components/SocialLinkButton'
 import VideoBentoGrid from '../components/VideoBentoGrid.astro'
 import VisitedPlacesMap from '../components/VisitedPlacesMap.astro'
+import TopicCards from '../components/TopicCards.astro'
+import { buildStories } from '../lib/story-browser'
 import heroCover from '../assets/yahala-hero-cover.png'
 import latestYoutubeVideos from '../data/latest-youtube-videos.json'
 import BrandedPageDocument from '../layouts/BrandedPageDocument.astro'
@@ -315,6 +317,8 @@ const structuredData = {
     <VideoBentoGrid />
 
     <VisitedPlacesMap visitedPlaces={resolvedVisitedPlaces} />
+
+    <TopicCards stories={buildStories(resolvedVisitedPlaces)} />
 
     <div class="desktop-latest-grid">
       <section

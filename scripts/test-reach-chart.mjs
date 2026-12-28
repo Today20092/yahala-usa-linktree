@@ -5,14 +5,13 @@ import YAML from 'yaml'
 const html = await readFile('dist/index.html', 'utf8')
 const { socialReach } = YAML.parse(await readFile('src/data/site.yaml', 'utf8'))
 const formatNumber = new Intl.NumberFormat('en-US').format
-const updatedDate = new Intl.DateTimeFormat('en-US', {
+const formatDate = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
   year: 'numeric',
   timeZone: 'UTC',
-}).format(new Date(socialReach.updatedAt))
+}).format
 const expectedText = [
-  `Updated ${updatedDate}`,
   formatNumber(
     socialReach.items.reduce((total, item) => total + item.value, 0),
   ),
@@ -63,13 +62,14 @@ for (const item of socialReach.items) {
       formatNumber(Math.floor(item.value / 1_000_000)) + 'M+',
     ),
   )
-  const date = new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(item.updatedAt ?? socialReach.updatedAt))
-  assert.ok(reach.includes('Updated ' + date))
+  const end = formatDate(new Date(item.updatedAt ?? socialReach.updatedAt))
+  const period = item.periodStart
+    ? `${formatDate(new Date(item.periodStart))} – ${end}`
+    : `Updated ${end}`
+  assert.ok(
+    visibleReach.includes(period),
+    `Missing ${item.platform} period: ${period}`,
+  )
 }
 
 const snapshot = JSON.parse(

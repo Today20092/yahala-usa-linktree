@@ -164,6 +164,10 @@ const testSource = stripTypeScriptTypes(storyBuilderSource)
     "import businessLocations from '../data/business-locations.json'",
     'const businessLocations = {}',
   )
+  .replace(
+    "import assignments from '../data/story-topics.json'",
+    "const assignments = { food: ['landscape'] }",
+  )
 const { buildStories } = await import(
   `data:text/javascript;base64,${Buffer.from(testSource).toString('base64')}`
 )
@@ -196,6 +200,14 @@ assert.deepEqual(
 assert.ok(
   buildStories(places).every((story) => !('description' in story)),
   'Stories are serialized into page HTML and must not carry unused catalog fields',
+)
+assert.equal(
+  buildStories(places).find((story) => story.videoId === 'landscape').topic,
+  'food',
+)
+assert.equal(
+  buildStories(places).find((story) => story.videoId === 'regular').topic,
+  'more',
 )
 for (const id of ['vDtTkpHzg18', 'WFRFSj-kioo', 'rrdjvuYfXFc', 'jdM-uQmte7g']) {
   assert.equal(

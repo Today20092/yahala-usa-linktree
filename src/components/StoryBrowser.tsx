@@ -1,3 +1,15 @@
+import StoryTopic from './StoryTopic'
+import { countTopics } from '@/lib/story-topics'
+import {
+  getCoreRowModel,
+  getFacetedRowModel,
+  getFacetedUniqueValues,
+  getFilteredRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type ColumnDef,
+} from '@tanstack/react-table'
+
 import { ChevronDown, ExternalLink, List, Map } from 'lucide-react'
 import * as React from 'react'
 
@@ -11,19 +23,36 @@ import type { Story } from '@/lib/story-browser'
 import type { VisitedMapPlace } from '@/lib/site-config'
 import { buildStoryMapPlaces } from '@/lib/story-map'
 import StoryMapShell from './StoryMapShell'
-import {
-  isRecentVideo,
-  sortVideosByPublishedDate,
-} from '@/lib/video-recency.js'
+import { isRecentVideo } from '@/lib/video-recency.js'
 import { resolveYoutubeReference } from '@/lib/youtube-video-id.js'
 
 type Props = { stories: Story[]; places: VisitedMapPlace[] }
 const PAGE_SIZE = 24
 const UNASSIGNED_FILTER = 'unassigned'
 
+const columns: ColumnDef<Story>[] = [
+  {
+    id: 'state',
+    accessorFn: (story) => story.state || UNASSIGNED_FILTER,
+    filterFn: 'equals',
+  },
+  { accessorKey: 'city', filterFn: 'equals' },
+  { accessorKey: 'topic', filterFn: 'equals' },
+  {
+    id: 'published',
+    accessorFn: (story) => {
+      const time = Date.parse(story.published ?? '')
+      return Number.isFinite(time) ? time : undefined
+    },
+    sortingFn: 'basic',
+    sortUndefined: 'last',
+  },
+]
+
 const readFilters = () => {
   const params = new URLSearchParams(window.location.search)
   return {
+    topic: params.get('topic') ?? '',
     state: params.get('state') ?? '',
     city: params.get('city') ?? '',
     sort: params.get('sort') === 'oldest' ? 'oldest' : 'newest',
@@ -32,6 +61,9 @@ const readFilters = () => {
 }
 
 export default function StoryBrowser({ stories, places }: Props) {
+  const [expanded, setExpanded] = React.useState(
+    () => location.hash === '#topic-list',
+  )
   const [filters, setFilters] = React.useState(readFilters)
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE)
   const [filtersOpen, setFiltersOpen] = React.useState(() =>
@@ -88,42 +120,124 @@ export default function StoryBrowser({ stories, places }: Props) {
     filters.state === UNASSIGNED_FILTER ||
     states.includes(filters.state)
   const validCity = !filters.city || cities.includes(filters.city)
-  const matches =
-    validState && validCity
-      ? stories.filter(
-          (story) =>
-            (!filters.state ||
-              (filters.state === UNASSIGNED_FILTER
-                ? !story.state
-                : story.state === filters.state)) &&
-            (!filters.city || story.city === filters.city),
-        )
-      : []
-  const sortedMatches = sortVideosByPublishedDate(matches, filters.sort)
-  const mapPlaces = React.useMemo(
-    () => buildStoryMapPlaces(places, matches),
-    [places, stories, filters.state, filters.city],
+  const tableState = React.useMemo(() => {
+    const { state, city, topic, sort } = filters
+    const columnFilters = []
+    // A city without its parent state is not a valid map link.
+    if (state || city) columnFilters.push({ id: 'state', value: state })
+    if (city) columnFilters.push({ id: 'city', value: city })
+    if (topic) columnFilters.push({ id: 'topic', value: topic })
+    return {
+      columnFilters,
+      sorting: [{ id: 'published', desc: sort === 'newest' }],
+    }
+  }, [filters])
+  const table = useReactTable({
+    columns,
+    data: stories,
+    state: tableState,
+    autoResetPageIndex: false,
+    getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFacetedRowModel: getFacetedRowModel(),
+    getFacetedUniqueValues: getFacetedUniqueValues(),
+  })
+  const rows = table.getRowModel().rows
+  const matches = React.useMemo(
+    () => (validState && validCity ? rows.map((row) => row.original) : []),
+    [rows, validState, validCity],
   )
+  const mapPlaces = React.useMemo(
+    () => (filters.view === 'map' ? buildStoryMapPlaces(places, matches) : []),
+    [places, matches, filters.view],
+  )
+  const topics = React.useMemo(() => countTopics(stories), [stories])
+  // Ignore the selected topic when counting alternatives in the same location.
+  const counts = table.getColumn('topic')!.getFacetedUniqueValues()
+  const active = topics.find((t) => t.id === filters.topic)
+  // Keep deep-linked topics visible even in the four-item phone layout.
+  const compactLimit = active && topics.indexOf(active) >= 4 ? 3 : 4
 
   const updateFilters = (
     state: string,
     city = '',
     sort = filters.sort,
     view = filters.view,
+    topic = filters.topic,
   ) => {
     const params = new URLSearchParams()
+    if (topic) params.set('topic', topic)
     if (state) params.set('state', state)
     if (state && city) params.set('city', city)
     if (sort === 'oldest') params.set('sort', sort)
     if (view === 'map') params.set('view', view)
     const query = params.toString()
     history.pushState(null, '', `/stories${query ? `?${query}` : ''}`)
-    setFilters({ state, city, sort, view })
+    setFilters({ state, city, sort, view, topic })
     setVisibleCount(PAGE_SIZE)
   }
 
   return (
     <>
+      <section aria-labelledby="browse-by-topic" className="mb-6 min-w-0">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 lg:mb-5">
+          <h2 id="browse-by-topic" className="ui-section-title">
+            Browse by topic
+          </h2>
+          <span className="text-muted-foreground text-sm">
+            One dot per story
+          </span>
+        </div>
+        <div
+          className="border-border grid scroll-mt-24 grid-cols-2 border-b sm:grid-cols-4"
+          id="topic-list"
+        >
+          {topics.map(({ id }, i) => (
+            <div
+              key={id}
+              className={
+                i >= compactLimit && id !== active?.id && !expanded
+                  ? 'hidden min-w-0'
+                  : 'min-w-0'
+              }
+            >
+              <StoryTopic
+                topic={id}
+                count={counts.get(id) ?? 0}
+                active={filters.topic === id}
+                onChoose={() =>
+                  updateFilters(
+                    filters.state,
+                    filters.city,
+                    filters.sort,
+                    filters.view,
+                    filters.topic === id ? '' : id,
+                  )
+                }
+              />
+            </div>
+          ))}
+        </div>
+        {topics.length > 4 && (
+          <Button
+            className="mt-2 min-h-11 w-full"
+            variant="ghost"
+            type="button"
+            aria-controls="topic-list"
+            aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}
+          >
+            <ChevronDown
+              aria-hidden="true"
+              className={expanded ? 'size-4 rotate-180' : 'size-4'}
+            />
+            {expanded
+              ? 'Show fewer topics'
+              : 'Show all ' + topics.length + ' topics'}
+          </Button>
+        )}
+      </section>
       {/* sm+: summary hidden and ::details-content forced visible, so controls are always shown. */}
       <Card className="gap-0 overflow-visible py-0">
         <search>
@@ -248,7 +362,7 @@ export default function StoryBrowser({ stories, places }: Props) {
       {matches.length > 0 ? (
         <>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {sortedMatches.slice(0, visibleCount).map((story, index) => {
+            {matches.slice(0, visibleCount).map((story, index) => {
               if (!story.url) return null
               const thumbnail =
                 story.thumbnail ?? resolveYoutubeReference(story.url)?.thumbnail
@@ -350,7 +464,9 @@ export default function StoryBrowser({ stories, places }: Props) {
             type="button"
             variant="outline"
             className="mt-4"
-            onClick={() => updateFilters('')}
+            onClick={() =>
+              updateFilters('', '', filters.sort, filters.view, '')
+            }
           >
             Clear filters
           </Button>
