@@ -675,7 +675,7 @@ visitedPlaces:
       longitude: -83.0062746
 
 socialReach:
-  updatedAt: '2026-06-22'
+  updatedAt: '2026-12-27'
   items:
     - platform: YouTube
       metric: Views
@@ -684,7 +684,9 @@ socialReach:
       updatedAt: '2026-12-26'
     - platform: TikTok
       metric: Views
-      value: 28166560
+      # 4,067 public posts, rounded to 100K because TikTok abbreviates counts.
+      value: 148600000
+      updatedAt: '2026-12-27'
     - platform: Instagram
       metric: Views
       value: 37136006
