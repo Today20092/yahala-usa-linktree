@@ -109,7 +109,7 @@ const platformTotals = groupedPlatforms.map((item) => {
 
       <p
         class="reach-summary__total"
-        aria-label={`${total.toLocaleString('en-US')} recorded views`}
+        aria-label={`Approximately ${total.toLocaleString('en-US')} views`}
       >
         <CountingNumber
           client:visible
@@ -127,6 +127,7 @@ const platformTotals = groupedPlatforms.map((item) => {
       </p>
       <p class="ui-meta mt-2">
         Recorded views, not unique viewers. Reporting periods vary by platform.
+        TikTok totals use rounded counts from public videos.
       </p>
       {highlights.length > 0 && (
         <dl class="reach-summary__highlights">
@@ -159,7 +160,7 @@ const platformTotals = groupedPlatforms.map((item) => {
             </dt>
             <dd
               class="text-foreground text-sm font-semibold tabular-nums sm:text-base"
-              aria-label={`${item.total.toLocaleString('en-US')} recorded views`}
+              aria-label={`${item.platform === 'TikTok' ? 'Approximately ' : ''}${item.total.toLocaleString('en-US')} views`}
             >
               <CountingNumber
                 client:visible
