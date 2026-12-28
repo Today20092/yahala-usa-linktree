@@ -1,3 +1,5 @@
+import { decodeXml } from '../src/lib/youtube-feed.js'
+export { entriesFromFeed } from '../src/lib/youtube-feed.js'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 
@@ -60,14 +62,6 @@ export const uniqueVideos = (videos) => {
   })
 }
 
-const decodeXml = (value = '') =>
-  value
-    .replaceAll('&amp;', '&')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-
 const decodeJsonString = (value = '') => {
   try {
     return JSON.parse(`"${value.replaceAll('"', '\\"')}"`)
@@ -75,35 +69,6 @@ const decodeJsonString = (value = '') => {
     return value
   }
 }
-
-const textFrom = (xml, tagName) => {
-  const match = xml.match(
-    new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)<\\/${tagName}>`),
-  )
-  return match ? decodeXml(match[1].trim()) : ''
-}
-
-const attrFrom = (xml, tagName, attrName) => {
-  const match = xml.match(
-    new RegExp(`<${tagName}[^>]*\\s${attrName}="([^"]*)"`, 'i'),
-  )
-  return match ? decodeXml(match[1].trim()) : ''
-}
-
-export const entriesFromFeed = (feed) =>
-  [...feed.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((match) => {
-    const entry = match[1]
-    const videoId = textFrom(entry, 'yt:videoId')
-
-    return {
-      videoId,
-      title: textFrom(entry, 'title'),
-      url: youtubeWatchUrl(videoId),
-      thumbnail: attrFrom(entry, 'media:thumbnail', 'url'),
-      published: textFrom(entry, 'published'),
-      updated: textFrom(entry, 'updated'),
-    }
-  })
 
 export const normalizeVideoMetadata = (video, existing = {}) => {
   const videoId =

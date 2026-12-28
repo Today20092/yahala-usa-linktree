@@ -25,6 +25,7 @@
   ],
   // The Worker reads the receiving inbox from src/data/site.yaml.
   "rules": [{ "type": "Text", "globs": ["**/*.yaml"] }],
+  "triggers": { "crons": ["*/5 * * * *"] },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

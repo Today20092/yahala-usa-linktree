@@ -1,3 +1,6 @@
+import assert from 'node:assert/strict'
+import { DatabaseSync } from 'node:sqlite'
+import { newestEpisode, readEpisode, refreshEpisode } from '../src/worker/latest-episode.js'
 import {
   deriveChannelCatalog,
   isValidYoutubePublishedDate,
@@ -122,6 +125,57 @@ if (
   youtubePublishedTimestamp('not-a-timestamp')
 ) {
   throw new Error('Expected missing or invalid YouTube timestamps to stay empty')
+}
+
+// The homepage follows published full episodes even when the feed is out of order.
+const entry = (id, day, path = 'watch?v=') => `<entry>
+  <yt:videoId>${id}</yt:videoId><title>Title &amp; more</title>
+  <link rel="alternate" href="https://www.youtube.com/${path}${id}"/>
+  <published>2026-12-${day}T20:00:00Z</published></entry>`
+const now = Date.parse('2026-12-27T21:00:00Z')
+const shorts = entry('aaaaaaaaaaa', 27, 'shorts/')
+const feed =
+  shorts +
+  entry('bbbbbbbbbbb', 22) +
+  entry('ccccccccccc', 24) +
+  entry('ddddddddddd', 28) +
+  entry('invalid', 25)
+assert.equal(newestEpisode(feed, now)?.videoId, 'ccccccccccc')
+assert.equal(newestEpisode(feed, now)?.title, 'Title & more')
+assert.equal(newestEpisode(shorts, now), undefined)
+assert.equal(newestEpisode('<html>Unavailable</html>', now), undefined)
+
+// Run the Worker queries against SQLite, including a stale response and an outage.
+const sqlite = new DatabaseSync(':memory:')
+const db = {
+  prepare(sql) {
+    const statement = sqlite.prepare(sql)
+    return {
+      run: () => statement.run(),
+      bind: (...args) => ({
+        run: () => statement.run(...args),
+        first: () => statement.get(...args),
+      }),
+    }
+  },
+}
+const originalFetch = globalThis.fetch
+try {
+  const refresh = async (entries) => {
+    globalThis.fetch = async () =>
+      new Response('<yt:channelId>test</yt:channelId>' + entries.replaceAll('2026-', '2020-'))
+    await refreshEpisode(db, 'test')
+  }
+  await refresh(entry('bbbbbbbbbbb', 22))
+  await refresh(entry('ccccccccccc', 24))
+  await refresh(shorts)
+  await refresh(entry('bbbbbbbbbbb', 22))
+  globalThis.fetch = async () => new Response(null, { status: 503 })
+  await assert.rejects(refreshEpisode(db, 'test'), /503/)
+  assert.equal((await readEpisode(db, 'test')).video, 'ccccccccccc')
+} finally {
+  globalThis.fetch = originalFetch
+  sqlite.close()
 }
 
 console.log('YouTube channel catalog is valid.')
