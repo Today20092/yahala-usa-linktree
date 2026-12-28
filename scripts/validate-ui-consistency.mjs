@@ -1,3 +1,4 @@
+import { structureViolations } from './site-structure.mjs'
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { findRawColors } from './ui-color-rules.mjs'
@@ -48,6 +49,12 @@ const sharedTokens = new Set(
 for (const file of files) {
   const text = await readFile(file, 'utf8')
   const relative = path.relative(rootDir, file)
+  for (const message of structureViolations(
+    relative.split(path.sep).join('/'),
+    text,
+  )) {
+    report(relative, message)
+  }
   const isUiFile = file.startsWith(uiDir)
 
   if (
@@ -173,7 +180,7 @@ for (const forbidden of [
   }
 }
 
-const indexCssRelative = path.join('src', 'pages', 'index.css')
+const indexCssRelative = path.join('src', 'styles', 'home.css')
 const indexCss = await readFile(path.join(rootDir, indexCssRelative), 'utf8')
 for (const featureSelector of ['.reach-summary', '.visited-state-picker']) {
   if (!indexCss.includes(featureSelector)) {

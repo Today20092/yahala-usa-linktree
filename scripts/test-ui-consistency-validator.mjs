@@ -1,9 +1,23 @@
+import { structureViolations } from './site-structure.mjs'
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { findRawColors } from './ui-color-rules.mjs'
+
+for (const [file, target] of [
+  ['src/components/ui/card.tsx', '@/features/search/Search'],
+  ['src/features/search/List.tsx', '../admin/Admin'],
+  ['src/lib/data.ts', '../components/ui/card'],
+  ['src/layouts/Frame.astro', '../pages/index.astro'],
+  ['src/components/sections/Hero.astro', '@/layouts/Frame.astro'],
+]) {
+  assert.match(
+    structureViolations(file, `---\nimport X from '${target}'\n---`)[0],
+    /Invalid import direction/,
+  )
+}
 
 const messages = (text, file = 'src/components/Example.tsx') =>
   findRawColors(text, file).map((finding) => finding.message)
@@ -29,7 +43,18 @@ assert.match(
   /raw color function/,
 )
 assert.match(messages("fill: 'rgba(0, 0, 0, 0)'")[0], /raw color function/)
+for (const utility of [
+  'dark:invert',
+  'dark:hover:bg-accent/40',
+  'md:dark:after:mix-blend-lighten',
+]) {
+  assert.match(
+    messages(`<div class="${utility}">`)[0],
+    /theme-specific utility/,
+  )
+}
 for (const clean of [
+  "const colors = { dark: 'var(--background)' }",
   '<a href="#add">',
   'color: color-mix(in oklch, var(--primary) 80%, transparent);',
   '<p class="text-muted-foreground bg-primary/10 border-border">',
@@ -79,7 +104,7 @@ try {
   for (const relative of [
     'tokens.css',
     'src/atlas.css',
-    'src/pages/index.css',
+    'src/styles/home.css',
     'src/pages/index.astro',
     'src/pages/about.astro',
     'src/pages/stories.astro',
@@ -109,7 +134,7 @@ try {
     '.reach-summary belongs outside the global Atlas seam',
   )
   await expectFailure(
-    'src/pages/index.css',
+    'src/styles/home.css',
     (source) => `${source}\n:root {\n  --color-paper: red;\n}\n`,
     '--color-paper duplicates the shared declaration in tokens.css',
   )

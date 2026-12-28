@@ -73,7 +73,8 @@
     @apply text-foreground!;
   }
   .maplibregl-ctrl-attrib-button {
-    @apply bg-transparent! dark:invert;
+    @apply bg-transparent!;
+    filter: var(--map-attribution-filter);
   }
 }
 

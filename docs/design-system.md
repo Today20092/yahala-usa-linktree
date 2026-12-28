@@ -4,28 +4,32 @@ Reference for colors, layout primitives and themes. Read it before adding color,
 
 ## Tokens
 
-The token file is the source of truth: root `tokens.css` today, or `src/styles/tokens*.css` / `src/styles/theme*.css` once tokens move there. Both checkers below read whichever exist. Light values live on `:root`; dark values override them under `.dark`. `@theme inline` exposes each `--x` to Tailwind as `bg-x`, `text-x`, `border-x`, `ring-x`, `fill-x`.
+[tokens.css](../tokens.css) owns the palette. `:root` declares the light values and `.dark` replaces theme-dependent values on the same element. `@theme inline` exposes the semantic color utilities. Read the two blocks for exact values. This table names the roles so a palette change needs only one edit.
 
-The table is a snapshot from November 2026. When a token changes or is added (for example `--success`, `--warning`, `--info`), update its row; `pnpm run test:contrast` prints the resolved pairs.
+| Surface or role            | Paired foreground or treatment                    | Use                                                       |
+| -------------------------- | ------------------------------------------------- | --------------------------------------------------------- |
+| `--background`             | `--foreground`                                    | Page paper and primary text                               |
+| `--card`                   | `--card-foreground`                               | Cards and panels                                          |
+| `--popover`                | `--popover-foreground`                            | Menus and dialogs                                         |
+| `--primary`                | `--primary-foreground`                            | Brand actions                                             |
+| `--secondary`              | `--secondary-foreground`                          | Secondary buttons and chips                               |
+| `--muted`                  | `--muted-foreground`                              | Quiet surfaces and supporting text                        |
+| `--accent`                 | `--accent-foreground`                             | Hover and selected states                                 |
+| `--destructive`            | `--destructive-foreground`                        | Destructive actions and error messages on tinted surfaces |
+| `--success`                | `--success-foreground`                            | Successful submissions                                    |
+| `--warning`                | `--warning-foreground`                            | Cautions                                                  |
+| `--info`                   | `--info-foreground`                               | Informational notices                                     |
+| `--border`                 | Decorative                                        | Dividers and card edges                                   |
+| `--input`                  | At least 3:1 on page and card                     | Form control boundaries                                   |
+| `--ring`                   | At least 3:1 on page and card                     | Focus indicators                                          |
+| `--color-shadow`           | `--elevation-2`, `--elevation-3`, `--elevation-4` | Layered shadows                                           |
+| `--color-scrim`            | `--scrim-foreground`                              | Overlays and text on photographs                          |
+| `--logo-plate`             | Transparent in light, light paper in dark         | Partner marks                                             |
+| `--avatar-edge-blend`      | Darken in light, lighten in dark                  | Avatar border blend mode                                  |
+| `--map-attribution-filter` | Invert in dark                                    | MapLibre attribution artwork                              |
+| `--map-control-hover`      | Accent in light, translucent accent in dark       | Map control hover background                              |
 
-| Token                                           | Light                                                      | Dark                                                       | Use                                                                  |
-| ----------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------- |
-| `--background` / `--foreground`                 | `oklch(1 0 0)` / `oklch(0.147 0.004 49.25)`                | `oklch(0.147 0.004 49.25)` / `oklch(0.985 0.001 106.423)`  | Page surface and body text                                           |
-| `--card` / `--card-foreground`                  | same as background                                         | `oklch(0.216 0.006 56.043)` / `oklch(0.985 0.001 106.423)` | Card and panel shells (`ui-surface-card`)                            |
-| `--popover` / `--popover-foreground`            | same as card                                               | same as card                                               | Menus, popovers, dialogs                                             |
-| `--primary` / `--primary-foreground`            | `oklch(0.58 0.21 21)` / `oklch(1 0 0)`                     | `oklch(0.695 0.195 23.657)` / `oklch(0.147 0.004 49.25)`   | Brand actions, links, `text-primary`; foreground sits on brand fills |
-| `--secondary` / `--secondary-foreground`        | `oklch(0.94 0.035 282.737)` / `oklch(0.306 0.101 282.737)` | `oklch(0.306 0.101 282.737)` / `oklch(1 0 0)`              | Logo-purple secondary buttons and chips                              |
-| `--muted` / `--muted-foreground`                | `oklch(0.97 0.001 106.424)` / `oklch(0.553 0.013 58.071)`  | `oklch(0.268 0.007 34.298)` / `oklch(0.709 0.01 56.259)`   | Quiet fills; secondary text, captions, metadata                      |
-| `--accent` / `--accent-foreground`              | `oklch(0.97 0.001 106.424)` / `oklch(0.216 0.006 56.043)`  | `oklch(0.268 0.007 34.298)` / `oklch(0.985 0.001 106.423)` | Hover and selected fills in menus and lists                          |
-| `--destructive`                                 | `oklch(0.577 0.245 27.325)`                                | `oklch(0.704 0.191 22.216)`                                | Errors, invalid fields, destructive actions                          |
-| `--border`                                      | `oklch(0.923 0.003 48.717)`                                | `oklch(1 0 0 / 10%)`                                       | Decorative dividers and card edges only                              |
-| `--input`                                       | `oklch(0.923 0.003 48.717)`                                | `oklch(1 0 0 / 15%)`                                       | Form control boundaries (must reach 3:1)                             |
-| `--ring`                                        | `oklch(0.597 0.223 20.955)`                                | `oklch(0.695 0.195 23.657)`                                | Focus indicators                                                     |
-| `--color-shadow` / `--color-scrim`              | `oklch(0.147 0.004 49.25)`                                 | `oklch(0 0 0)`                                             | Shadow color (mix with `transparent`) and modal overlays             |
-| `--color-support` / `--color-support-container` | sage 600 / sage 50 mix                                     | sage 300 / sage 950                                        | Success and support states until a `--success` token exists          |
-| `--social-*`                                    | fixed                                                      | `--social-*-dark`                                          | Platform brand marks only                                            |
-
-`--color-brand-*` and `--color-sage-*` are palette steps that semantic tokens reference. Components use the semantic token, not the step. The `.partnership-section` scope remaps the semantic set to the Atlas paper/ink palette; that remap is light-only.
+Use `--social-*` and their `-dark` variants only for platform marks. Keep paper, ink, focus and brand palette primitives inside the token file.
 
 ## Which token for what
 
@@ -49,6 +53,7 @@ The table is a snapshot from November 2026. When a token changes or is added (fo
 
 | Finding         | Message                                                                                                       |
 | --------------- | ------------------------------------------------------------------------------------------------------------- |
+| Theme override  | `theme-specific utility "dark:invert". Use a token with light and dark values.`                               |
 | Arbitrary value | `arbitrary color value "bg-[#123456]". <literal hint>`                                                        |
 | Palette class   | `Tailwind palette class "text-white". Use text-primary-foreground on brand fills, otherwise text-background.` |
 | Color function  | `raw color function "oklch(…)". <literal hint>`                                                               |
@@ -68,7 +73,11 @@ Palette-class suggestions by hue:
 
 ### Exceptions
 
-A literal that cannot be a token (a canvas or raster API that cannot read CSS variables) carries `ui-color-allow: <reason>` on the same line or the line above. The reason is required; a bare marker still fails. Current exceptions: MapLibre paint defaults in the vendored `src/components/ui/map.tsx`, and the QR raster colors in `src/components/QrCodeButton.astro`.
+A literal that cannot be a token (a canvas or raster API that cannot read CSS variables) carries `ui-color-allow: <reason>` on the same line or the line above. The reason is required; a bare marker still fails. Three adapters require literal colors.
+
+- MapLibre paint defaults in [map.tsx](../src/components/ui/map.tsx) go to a map renderer that cannot resolve CSS variables.
+- The [QR encoder](../src/components/sections/home/QrCodeButton.astro) needs fixed, high-contrast raster colors.
+- Browser chrome uses the two `theme-color` meta values in [BrandedPageDocument.astro](../src/layouts/BrandedPageDocument.astro). Keep them aligned with the light and dark page backgrounds. The boot script reads their initial values and restores both when the visitor selects System.
 
 ## Contrast gate
 
@@ -82,7 +91,7 @@ It assumes flat backgrounds and composites alpha tokens over the background. Ren
 
 ## Layout primitives
 
-Pages compose these instead of hand-rolled wrappers and gutters. They are being built in parallel; confirm props in the component source before use.
+Pages compose the [layout primitives](../src/components/layout/) for consistent widths, gutters and spacing.
 
 | Primitive    | Intended API                                                                        | Replaces                                  |
 | ------------ | ----------------------------------------------------------------------------------- | ----------------------------------------- |
@@ -94,7 +103,7 @@ Pages compose these instead of hand-rolled wrappers and gutters. They are being 
 
 ## Themes
 
-- Dark mode is class-based: `.dark` on `<html>` activates the dark token set, and `@custom-variant dark (&:is(.dark *))` drives any `dark:` variant.
-- Apply the stored or system preference with an inline script in `<head>` before first paint, so no route flashes the wrong theme. The theme switcher owns that state; components never hard-code `light` or `dark`.
+- `.dark` on `<html>` activates the dark token set. Put theme differences in tokens. The UI validator rejects `dark:` utilities.
+- Apply the stored or system preference with an inline script in `<head>` before first paint, so no route flashes the wrong theme. The boot script owns persistence and system preference changes. The footer calls `window.yahalaTheme.set` and uses `subscribe` to receive the current preference and later changes. A choice survives blocked storage until the visitor leaves the page.
 - `color-scheme` and `<meta name="theme-color">` follow the active theme.
 - Every route must look equivalent in both themes. After token or theme changes, run `pnpm run test:contrast`, `pnpm run validate:ui`, and the extended accessibility matrix (`pnpm run test:a11y:full`).

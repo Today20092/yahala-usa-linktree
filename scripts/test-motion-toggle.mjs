@@ -3,7 +3,10 @@ import { readFile } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
 import { stripTypeScriptTypes } from 'node:module'
 
-const source = await readFile('src/components/MotionToggle.astro', 'utf8')
+const source = await readFile(
+  'src/components/sections/home/MotionToggle.astro',
+  'utf8',
+)
 const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1]
 assert.ok(script, 'Motion controls must have an interaction script')
 // Touch users get no hover pause, so the control must stay visible on phones.
@@ -57,7 +60,7 @@ console.log(
   'Motion controls pause and resume independently; missing targets are safe.',
 )
 
-for (const component of ['TextReveal', 'EditorialMotion']) {
+for (const component of ['ui/TextReveal', 'sections/about/EditorialMotion']) {
   const revealSource = await readFile(
     `src/components/${component}.astro`,
     'utf8',
@@ -94,7 +97,7 @@ for (const component of ['TextReveal', 'EditorialMotion']) {
       assert.equal(observed, !reduced && supported ? 1 : 0)
       if (callback) {
         const visible =
-          component === 'TextReveal'
+          component === 'ui/TextReveal'
             ? 'text-reveal-visible'
             : 'editorial-visible'
         callback([{ target: element, isIntersecting: false }])
@@ -110,7 +113,7 @@ for (const component of ['TextReveal', 'EditorialMotion']) {
   assert.ok(revealSource.includes('[data-motion-paused]'))
   assert.ok(revealSource.includes('prefers-reduced-motion'))
 }
-const textReveal = await readFile('src/components/TextReveal.astro', 'utf8')
+const textReveal = await readFile('src/components/ui/TextReveal.astro', 'utf8')
 assert.ok(textReveal.includes('<span class="sr-only">{text}</span>'))
 assert.ok(textReveal.includes('<span aria-hidden="true">'))
 console.log(

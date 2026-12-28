@@ -7,7 +7,8 @@
 ## Project map and UI conventions
 
 - `src/pages/` owns the public routes; shared page framing lives in `src/layouts/`.
-- `src/components/` contains Astro sections and React islands; reuse `src/components/ui/` primitives and shared color tokens. For UI changes, read [the consistency rules](docs/ui-consistency.md) and run `pnpm run validate:ui`.
+- Read [site structure](docs/site-structure.md) before adding or moving components. `src/components/sections/` holds page bands and `src/features/` holds interactive workflows.
+- For shared presentation, reuse `src/components/ui/` primitives and shared color tokens. For UI changes, read [the consistency rules](docs/ui-consistency.md) and run `pnpm run validate:ui`.
 - Colors, tokens, page layout wrappers and theme behavior follow [the design system](docs/design-system.md); `pnpm run validate:ui` and `pnpm run test:contrast` enforce it.
 - After UI changes, follow [the accessibility test workflow](docs/accessibility-testing.md): cached source lint while editing, the focused browser check for changed interactions, and the default rendered gate before handoff. Shared-token/component changes also require affected consumers and themes. Record incomplete/manual checks; a passing scan is not full WCAG conformance.
 - `src/data/` holds site content and generated story catalogs; `scripts/` holds refresh, validation, and regression commands.

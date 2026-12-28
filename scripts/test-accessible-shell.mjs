@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
 import { stripTypeScriptTypes } from 'node:module'
 
-const source = await readFile('src/components/QrCodeButton.astro', 'utf8')
+const source = await readFile('src/components/sections/home/QrCodeButton.astro', 'utf8')
 const script = stripTypeScriptTypes(source.match(/<script>([\s\S]*?)<\/script>/)[1])
 const handlers = new Map()
 const attributes = new Map()
@@ -54,10 +54,11 @@ assert.ok(layout.includes('href="#main-content"'))
 for (const page of ['about', 'stories']) {
   assert.match(await readFile(`src/pages/${page}.astro`, 'utf8'), /<(?:main|Container\s+as="main"\s+(?:size="\w+"\s+)?)\s*id="main-content"\s+tabindex="-1"/)
 }
-const stories = await readFile('src/pages/stories.astro', 'utf8')
+assert.match(await readFile('src/pages/stories.astro', 'utf8'), /<StoryResults[\s/>]/)
+const stories = await readFile('src/components/sections/StoryResults.astro', 'utf8')
 assert.ok(stories.includes('slot="fallback"') && stories.includes('siteConfig.youtubeChannels[0].videosUrl'))
 const about = await readFile('src/pages/about.astro', 'utf8')
-const contactCta = await readFile('src/components/ContactCta.astro', 'utf8')
+const contactCta = await readFile('src/components/sections/ContactCta.astro', 'utf8')
 assert.ok(about.includes('<ContactCta'), 'About must use the shared contact CTA')
 for (const source of [about, contactCta]) {
   assert.ok(!source.includes('text-primary-foreground/80'), 'Small CTA copy must retain full foreground contrast')

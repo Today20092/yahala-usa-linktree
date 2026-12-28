@@ -28,7 +28,7 @@
     "test:video-search": "node scripts/test-video-search.mjs",
     "test:preview-smoke": "node scripts/test-preview-smoke.mjs",
     "test:reach-chart": "node scripts/test-reach-chart.mjs",
-    "test:atlas-polish": "node scripts/test-atlas-polish.mjs",
+    "test:atlas-polish": "node scripts/test-atlas-polish.mjs && node scripts/test-home-data.mjs",
     "test:motion-toggle": "node scripts/test-motion-toggle.mjs",
     "test:visited-map": "node scripts/test-visited-map.mjs && node scripts/test-story-map.mjs",
     "test:story-coverage": "node scripts/test-story-coverage.mjs",

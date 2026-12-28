@@ -187,13 +187,13 @@ export const getPageOgImage = (page: OgPage, baseUrl: string, origin?: URL) => {
   ).toString()
 }
 
-// openGraph + twitter props for astro-seo on pages that only need a share image.
+// Derive canonical and social URLs together, including sites hosted below a path prefix.
 export const socialSeo = (
   page: OgPage,
   props: {
     title: string
     description: string
-    url: string
+    type?: 'website' | 'profile'
     alt: string
     baseUrl: string
     origin?: URL
@@ -201,13 +201,20 @@ export const socialSeo = (
 ) => {
   const { siteName, twitterHandle } = siteConfig.site
   const image = getPageOgImage(page, props.baseUrl, props.origin)
+  const canonical = new URL(
+    resolveSiteAsset(props.baseUrl, page === 'index' ? '' : page),
+    props.origin,
+  ).toString()
   return {
+    title: props.title,
+    description: props.description,
+    canonical,
     openGraph: {
       basic: {
         title: props.title,
-        type: 'website',
+        type: props.type ?? 'website',
         image,
-        url: props.url,
+        url: canonical,
       },
       optional: {
         description: props.description,

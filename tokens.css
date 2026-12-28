@@ -40,6 +40,11 @@
   --ring: var(--color-focus);
   --radius: 0.45rem;
 
+  /* Component treatments for artwork, avatar borders and map controls. */
+  --avatar-edge-blend: darken;
+  --map-attribution-filter: none;
+  --map-control-hover: var(--accent);
+
   --color-brand-50: oklch(0.966 0.015 12.55);
   --color-brand-100: oklch(0.927 0.034 13.41);
   --color-brand-200: oklch(0.863 0.069 13.06);
@@ -188,6 +193,9 @@
     color-mix(in oklch, var(--primary) 18%, transparent),
     transparent 32rem
   );
+  --avatar-edge-blend: lighten;
+  --map-attribution-filter: invert(100%);
+  --map-control-hover: color-mix(in oklab, var(--accent) 40%, transparent);
   color-scheme: dark;
 }
 

@@ -4,12 +4,23 @@ const [tokens, site, home, layout, reach, latest, map, indexCss, worker] =
   await Promise.all([
     readFile('tokens.css', 'utf8'),
     readFile('src/data/site.yaml', 'utf8'),
-    readFile('src/pages/index.astro', 'utf8'),
+    Promise.all([
+      readFile('src/pages/index.astro', 'utf8'),
+      ...[
+        'HomeHero',
+        'HomeHighlights',
+        'LatestStories',
+        'FollowLinks',
+        'ExploreStories',
+      ].map((name) =>
+        readFile(`src/components/sections/home/${name}.astro`, 'utf8'),
+      ),
+    ]).then((files) => files.join('\n')),
     readFile('src/layouts/BrandedPageDocument.astro', 'utf8'),
-    readFile('src/components/ReachBadge.astro', 'utf8'),
-    readFile('src/components/LatestChannelVideo.astro', 'utf8'),
-    readFile('src/components/StoryMapShell.tsx', 'utf8'),
-    readFile('src/pages/index.css', 'utf8'),
+    readFile('src/components/sections/home/ReachBadge.astro', 'utf8'),
+    readFile('src/components/sections/home/LatestChannelVideo.astro', 'utf8'),
+    readFile('src/features/story-browser/StoryMapShell.tsx', 'utf8'),
+    readFile('src/styles/home.css', 'utf8'),
     readFile('src/worker.js', 'utf8'),
   ])
 

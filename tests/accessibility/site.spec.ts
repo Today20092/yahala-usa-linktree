@@ -226,6 +226,9 @@ test('stored theme applies before first paint and the footer control switches it
     await expect(option(name)).toHaveCSS('height', '44px')
     await expect(option(name)).toHaveAttribute('title', `${name} theme`)
   }
+  const chrome = page.locator('meta[name="theme-color"]')
+  await expect(chrome).toHaveCount(2)
+  await expect(chrome.first()).toHaveAttribute('content', '#10101c')
   await expect(option('Dark')).toHaveAttribute('aria-pressed', 'true')
   await option('Light').focus()
   await page.keyboard.press('Enter')
@@ -233,18 +236,44 @@ test('stored theme applies before first paint and the footer control switches it
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
   await expect(option('Light')).toHaveAttribute('aria-pressed', 'true')
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light')
-  await expect(
-    page.locator('meta[name="theme-color"]').first(),
-  ).toHaveAttribute('content', '#f8f8fc')
+  await expect(chrome.last()).toHaveAttribute('content', '#f8f8fc')
 
   await page.goto('/stories')
   await expect(page.locator('html')).toHaveClass(/(^|\s)light(\s|$)/)
   await page.emulateMedia({ colorScheme: 'dark' })
   await option('System').click()
   await expect(page.locator('html')).toHaveClass(/(^|\s)dark(\s|$)/)
+  await expect(chrome.first()).toHaveAttribute('content', '#f8f8fc')
+  await expect(chrome.last()).toHaveAttribute('content', '#10101c')
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull()
   await page.emulateMedia({ colorScheme: 'light' })
   await expect(page.locator('html')).toHaveClass(/(^|\s)light(\s|$)/)
+})
+
+test('theme choices still work when browser storage is blocked', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('Storage blocked', 'SecurityError')
+      },
+    })
+  })
+  await page.goto('/about')
+  const group = page.getByRole('group', { name: 'Theme' })
+  const dark = group.getByRole('button', { name: 'Dark' })
+  await expect(group.getByRole('button', { name: 'System' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await dark.click()
+  await expect(dark).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
 })
 
 test('contact validation, keyboard choices, failure recovery and sending', async ({

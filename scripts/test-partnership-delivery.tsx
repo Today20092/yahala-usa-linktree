@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
-import PartnershipForm from '../src/components/PartnershipForm'
+import PartnershipForm from '../src/features/partnership/PartnershipForm'
 import { validatePartnership } from '../src/lib/partnership'
 import { createPartnership } from '../src/worker/partnership.js'
 
