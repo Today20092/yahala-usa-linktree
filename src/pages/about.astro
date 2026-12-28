@@ -27,7 +27,7 @@ const totalReach = socialReach.items.reduce((sum, item) => sum + item.value, 0)
 const compactReach = new Intl.NumberFormat('en-US', {
   notation: 'compact',
   maximumFractionDigits: 0,
-}).format(totalReach)
+}).format(Math.floor(totalReach / 1_000_000) * 1_000_000)
 
 const structuredData = {
   '@context': 'https://schema.org',
