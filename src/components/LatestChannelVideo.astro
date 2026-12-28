@@ -15,6 +15,7 @@ type Video = {
 }
 
 type LatestChannelVideoProps = {
+  primary: boolean
   channelName: string
   channelDescription: string
   channelLogoSrc: string
@@ -32,6 +33,7 @@ type LatestChannelVideoProps = {
 }
 
 const {
+  primary,
   channelName,
   channelDescription,
   channelLogoSrc,
@@ -61,7 +63,10 @@ const videoId = getYoutubeVideoId(video.url)
 const thumbnailFallback = videoId ? youtubeThumbnailFallbackUrl(videoId) : ''
 ---
 
-<div class="latest-channel-video">
+<div
+  class="latest-channel-video"
+  data-latest-card={primary ? video.published : undefined}
+>
   <a
     href={video.url}
     target="_blank"
@@ -136,7 +141,13 @@ const thumbnailFallback = videoId ? youtubeThumbnailFallbackUrl(videoId) : ''
         </span>
       </span>
 
-      <span class="ui-card-title mb-3 block sm:text-xl">{video.title}</span>
+      <span
+        data-latest-title
+        dir="auto"
+        class="ui-card-title mb-3 block sm:text-xl"
+      >
+        {video.title}
+      </span>
 
       <span class="ui-body mb-5 block text-sm">{channelDescription}</span>
 
@@ -153,7 +164,10 @@ const thumbnailFallback = videoId ? youtubeThumbnailFallbackUrl(videoId) : ''
       </span>
 
       {publishedDate && (
-        <span class="ui-meta text-muted-foreground block font-normal">
+        <span
+          data-latest-date
+          class="ui-meta text-muted-foreground block font-normal"
+        >
           Published {publishedDate}
         </span>
       )}

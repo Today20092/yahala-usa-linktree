@@ -270,6 +270,9 @@ const structuredData = {
           <div class="hero-actions mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
             {latestEpisodeUrl && (
               <a
+                data-latest-link={
+                  latestVideoByChannel[primaryYoutubeChannel?.id]?.published
+                }
                 href={latestEpisodeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -337,6 +340,7 @@ const structuredData = {
         <Stack gap={4}>
           {latestVideoChannels.map((channel) => (
             <LatestChannelVideo
+              primary={channel.id === primaryYoutubeChannel?.id}
               channelName={channel.name}
               channelDescription={channel.description}
               channelLogoSrc={channelBranding[channel.id].logoSrc}

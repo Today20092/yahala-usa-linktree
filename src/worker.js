@@ -36,7 +36,7 @@ const SECURITY_HEADERS = {
   'X-Frame-Options': 'DENY',
 }
 
-const withSecurityHeaders = (response) => {
+const withSecurityHeaders = (response, episode) => {
   const headers = new Headers(response.headers)
   const contentType = headers.get('content-type') ?? ''
   const nonce = createNonce()
@@ -57,13 +57,13 @@ const withSecurityHeaders = (response) => {
 
   if (!contentType.includes('text/html')) return securedResponse
 
-  return new HTMLRewriter()
-    .on('script', {
-      element(element) {
-        element.setAttribute('nonce', nonce)
-      },
-    })
-    .transform(securedResponse)
+  const rewriter = new HTMLRewriter().on('script', {
+    element(element) {
+      element.setAttribute('nonce', nonce)
+    },
+  })
+  applyEpisode(rewriter, episode)
+  return rewriter.transform(securedResponse)
 }
 
 export default {
@@ -123,10 +123,21 @@ export default {
       return videoSearch.status(request)
     }
 
+    if (url.pathname === '/' && request.method === 'GET') {
+      const [response, episode] = await Promise.all([
+        env.ASSETS.fetch(request),
+        readEpisode(env.TESTIMONIALS_DB, primaryChannelId),
+      ])
+      return withSecurityHeaders(response, episode)
+    }
     return withSecurityHeaders(await env.ASSETS.fetch(request))
   },
 
-  async scheduled(_event, env, ctx) {
+  async scheduled(event, env, ctx) {
+    if (event.cron === '*/5 * * * *') {
+      ctx.waitUntil(refreshEpisode(env.TESTIMONIALS_DB, primaryChannelId))
+      return
+    }
     ctx.waitUntil(createVideoSearch(env).sync())
     ctx.waitUntil(cleanupRequests(env))
   },
@@ -145,3 +156,10 @@ import { createPartnership } from './worker/partnership.js'
 import { cleanupRequests, handleAdminRequests } from './worker/requests.js'
 import { createTestimonials } from './worker/testimonials.js'
 import { createVideoSearch } from './worker/video-search.js'
+import {
+  applyEpisode,
+  readEpisode,
+  refreshEpisode,
+} from './worker/latest-episode.js'
+
+const primaryChannelId = parse(siteYaml).youtubeChannels[0].channelId
