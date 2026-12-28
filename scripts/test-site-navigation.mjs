@@ -9,7 +9,21 @@ assert.equal(
   1,
   'The shared layout owns one header',
 )
-for (const page of ['index', 'about', 'stories', 'contact']) {
+assert.equal(
+  (layout.match(/<SiteFooter[\s>]/g) ?? []).length,
+  1,
+  'The shared layout owns one footer',
+)
+for (const page of [
+  'index',
+  'about',
+  'stories',
+  'contact',
+  'testimonial',
+  'testimonial/review',
+  'admin',
+  'admin/requests',
+]) {
   const source = await readFile(`src/pages/${page}.astro`, 'utf8')
   assert.ok(
     !source.includes('<EditorialHeader') &&
@@ -17,8 +31,8 @@ for (const page of ['index', 'about', 'stories', 'contact']) {
     `${page} must use layout navigation`,
   )
   assert.ok(
-    /<SiteFooter[\s/>]/.test(source) && !source.includes('<footer'),
-    `${page} must render the shared SiteFooter`,
+    !source.includes('<SiteFooter') && !source.includes('<footer'),
+    `${page} must inherit the shared footer`,
   )
   if (page === 'index' || page === 'about') {
     assert.ok(
@@ -28,7 +42,10 @@ for (const page of ['index', 'about', 'stories', 'contact']) {
   }
 }
 
-const header = await readFile('src/components/EditorialHeader.astro', 'utf8')
+const header = await readFile(
+  'src/components/layout/EditorialHeader.astro',
+  'utf8',
+)
 const script = stripTypeScriptTypes(
   header.match(/<script>([\s\S]*?)<\/script>/)[1],
 )

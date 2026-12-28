@@ -1,27 +1,21 @@
 ---
-import { SEO } from 'astro-seo'
-import PartnershipForm from '../components/PartnershipForm'
-import '../components/partnership.css'
-import SiteFooter from '../components/SiteFooter.astro'
 import BrandedPageDocument from '../layouts/BrandedPageDocument.astro'
+import { SEO } from 'astro-seo'
+import PartnershipForm from '../features/partnership/PartnershipForm'
+import '../styles/partnership.css'
 import Container from '../components/layout/Container.astro'
 import { getBaseUrl, siteConfig, socialSeo } from '../lib/site-config'
 
 const baseUrl = getBaseUrl(import.meta.env.BASE_URL)
-const canonicalUrl = new URL(`${baseUrl}contact`, Astro.site).toString()
 ---
 
 <BrandedPageDocument bodyClass="min-h-screen text-lg text-foreground">
   <Fragment slot="head">
     <SEO
-      title="Contact & partnerships | Ya Hala"
-      description="Sponsor a Ya Hala video, introduce your local business, or share an Arab-American story."
-      canonical={canonicalUrl}
       {...socialSeo('contact', {
         title: 'Contact & partnerships | Ya Hala',
         description:
           'Sponsor a Ya Hala video, introduce your local business, or share an Arab-American story.',
-        url: canonicalUrl,
         alt: 'Ya Hala share card for contact and partnerships',
         baseUrl,
         origin: Astro.site,
@@ -61,5 +55,4 @@ const canonicalUrl = new URL(`${baseUrl}contact`, Astro.site).toString()
       </p>
     </noscript>
   </Container>
-  <SiteFooter />
 </BrandedPageDocument>

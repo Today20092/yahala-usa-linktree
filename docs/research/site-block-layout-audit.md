@@ -23,7 +23,7 @@ No finding here is a usability-test result. Statements about visitor impact are 
 | `/contact` | `src/pages/contact.astro` (all 83 lines), `PartnershipForm.tsx` intro, form shell, draft and contact links | see "Checks run" | direct-send vs. draft mode (`contact.astro:13-15,76-80`; `PartnershipForm.tsx:228-233`), error and draft states (`~395-430`) | real submission (prohibited), Turnstile challenge |
 | Shell | `BrandedPageDocument.astro`, `EditorialHeader.astro`, `LandingNavigation.tsx`, `MotionToggle.astro`, `TextReveal.astro` | see "Checks run" | mobile hide-on-scroll header (`EditorialHeader.astro:34-78`) | real touch scrolling on a device |
 
-Not read in full: `VideoBentoGrid.astro` internals beyond header and motion CSS, `VideoSearch.tsx` result rendering, `LatestChannelVideo.astro`, `ReachBadge.astro` body, `BrandMarquee.astro` logo markup, `src/styles.css`, `src/atlas.css`, `src/pages/index.css`. Findings about those files are limited to the lines cited.
+Not read in full: `VideoBentoGrid.astro` internals beyond header and motion CSS, `VideoSearch.tsx` result rendering, `LatestChannelVideo.astro`, `ReachBadge.astro` body, `BrandMarquee.astro` logo markup, `src/styles.css`, `src/atlas.css`, `src/styles/home.css`. Findings about those files are limited to the lines cited.
 
 ## 2. Component and section inventory
 

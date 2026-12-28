@@ -1,0 +1,25 @@
+---
+import TextReveal from '@/components/ui/TextReveal.astro'
+import Section from '@/components/layout/Section.astro'
+import { siteConfig } from '@/lib/site-config'
+
+const { about } = siteConfig
+---
+
+<Section
+  size="wide"
+  headingId="journey-title"
+  class="border-border/70 grid gap-8 border-t lg:grid-cols-[0.72fr_1.28fr]"
+>
+  <div>
+    <p class="ui-kicker-accent">My journey</p>
+    <h2 id="journey-title" class="ui-section-title mt-3 scroll-mt-28">
+      <TextReveal text="Why I started Ya Hala" preset="slide" />
+    </h2>
+  </div>
+  <div data-scroll-section class="typeset typeset-about max-w-prose">
+    {about.story.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+  </div>
+</Section>

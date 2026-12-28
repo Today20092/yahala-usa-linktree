@@ -1,10 +1,9 @@
 ---
-import { SEO } from 'astro-seo'
-import TestimonialReview from '../../components/TestimonialReview'
-import '../../components/partnership.css'
 import BrandedPageDocument from '../../layouts/BrandedPageDocument.astro'
+import { SEO } from 'astro-seo'
+import TestimonialReview from '../../features/testimonials/TestimonialReview'
+import '../../styles/partnership.css'
 import Container from '../../components/layout/Container.astro'
-import SiteFooter from '../../components/SiteFooter.astro'
 ---
 
 <BrandedPageDocument bodyClass="min-h-screen text-lg text-foreground">
@@ -30,5 +29,4 @@ import SiteFooter from '../../components/SiteFooter.astro'
       <p>Enable JavaScript to review this testimonial.</p>
     </noscript>
   </Container>
-  <SiteFooter />
 </BrandedPageDocument>

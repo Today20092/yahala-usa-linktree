@@ -5,7 +5,7 @@ import { stripTypeScriptTypes } from 'node:module'
 
 const source = (
   await readFile(
-    new URL('../src/components/VideoSearch.tsx', import.meta.url),
+    new URL('../src/features/video-search/VideoSearch.tsx', import.meta.url),
     'utf8',
   )
 ).replaceAll('\r\n', '\n')

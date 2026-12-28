@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import { stripTypeScriptTypes } from 'node:module'
 
 const wrapperSource = await readFile(
-  new URL('../src/components/StoryMapShell.tsx', import.meta.url),
+  new URL('../src/features/story-browser/StoryMapShell.tsx', import.meta.url),
   'utf8',
 )
 const mapSource = await readFile(
-  new URL('../src/components/StoryMap.tsx', import.meta.url),
+  new URL('../src/features/story-browser/StoryMap.tsx', import.meta.url),
   'utf8',
 )
 const uiMapSource = await readFile(
@@ -16,11 +16,14 @@ const uiMapSource = await readFile(
 )
 const source = wrapperSource + mapSource + uiMapSource
 const explorerSource = await readFile(
-  new URL('../src/components/VisitedPlacesExplorer.tsx', import.meta.url),
+  new URL(
+    '../src/features/story-browser/VisitedPlacesExplorer.tsx',
+    import.meta.url,
+  ),
   'utf8',
 )
 const browserSource = await readFile(
-  new URL('../src/components/StoryBrowser.tsx', import.meta.url),
+  new URL('../src/features/story-browser/StoryBrowser.tsx', import.meta.url),
   'utf8',
 )
 const pageSource = await readFile(
@@ -123,7 +126,7 @@ for (const expected of [
   }
 }
 
-if (!pageSource.includes('canonical={canonicalUrl}')) {
+if (!pageSource.includes("socialSeo('stories',")) {
   throw new Error('Story Browser must declare /stories as canonical')
 }
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
-import PartnershipForm from '../src/components/PartnershipForm'
+import PartnershipForm from '../src/features/partnership/PartnershipForm'
 
 const tokens = readFileSync('tokens.css', 'utf8')
 assert.match(

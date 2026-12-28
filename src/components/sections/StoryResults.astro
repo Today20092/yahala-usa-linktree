@@ -1,0 +1,53 @@
+---
+import StoryBrowser from '../../features/story-browser/StoryBrowser'
+import { Card, CardContent } from '../../components/ui/card'
+import { Skeleton } from '../../components/ui/skeleton'
+import { resolveVisitedPlaces } from '../../lib/visited-places'
+import { buildStories } from '../../lib/story-browser'
+import { siteConfig } from '../../lib/site-config'
+
+const visitedPlaces = resolveVisitedPlaces(siteConfig.visitedPlaces)
+const stories = buildStories(visitedPlaces)
+---
+
+<section class="mt-8" aria-label="Story filters and results">
+  <StoryBrowser
+    client:only="react"
+    stories={stories}
+    places={visitedPlaces.mapPlaces ?? []}
+  >
+    <div slot="fallback" aria-busy="true">
+      {/* Same grid, filter bar and card media ratio as StoryBrowser so the footer does not jump on mount. */}
+      <div aria-hidden="true">
+        <div class="border-border bg-card grid gap-4 rounded-xl border p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3">
+          {[0, 1, 2].map(() => (
+            <Skeleton className="h-20 sm:h-[5.375rem] motion-reduce:animate-none" />
+          ))}
+        </div>
+        <Skeleton className="mt-5 h-11 motion-reduce:animate-none" />
+        <Skeleton className="mt-5 h-5 w-64 max-w-full motion-reduce:animate-none" />
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5].map(() => (
+            <Card className="gap-0 py-0">
+              <Skeleton className="aspect-video rounded-b-none motion-reduce:animate-none" />
+              <CardContent className="flex h-[10.5rem] flex-col sm:h-[10.875rem] gap-3 py-4">
+                <Skeleton className="h-6 w-3/4 motion-reduce:animate-none" />
+                <Skeleton className="h-4 w-1/2 motion-reduce:animate-none" />
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+      <p class="text-muted-foreground mt-6">
+        Story filters are loading and require JavaScript.
+        <a
+          class="text-primary underline"
+          href={siteConfig.youtubeChannels[0].videosUrl}
+        >
+          Browse all Ya Hala stories on YouTube
+        </a>
+        .
+      </p>
+    </div>
+  </StoryBrowser>
+</section>

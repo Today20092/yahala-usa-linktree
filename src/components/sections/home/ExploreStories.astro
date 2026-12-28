@@ -1,0 +1,43 @@
+---
+import { Icon } from 'astro-icon/components'
+import TextReveal from '@/components/ui/TextReveal.astro'
+import { buttonVariants } from '@/components/ui/button'
+import VideoSearch from '@/features/video-search/VideoSearch'
+
+import { siteConfig, getBaseUrl } from '@/lib/site-config'
+const { videoSearch } = siteConfig
+const baseUrl = getBaseUrl(import.meta.env.BASE_URL)
+---
+
+<section
+  id="explore"
+  class="ui-section-block explore-section animate-fade-in-up text-left delay-500"
+  aria-labelledby="explore-title"
+>
+  <div class="ui-section-header">
+    <h2 id="explore-title" class="ui-section-title">
+      <TextReveal text="Explore more stories" preset="slide" />
+    </h2>
+    <p class="ui-body mx-auto mt-3 max-w-md text-sm">
+      {videoSearch.enabled
+        ? 'Search for a person, business, or moment—or browse stories from across the United States.'
+        : 'Meet the people behind Arab-American businesses and communities across the United States.'}
+    </p>
+  </div>
+  <a
+    href={`${baseUrl}stories`}
+    class={buttonVariants({
+      variant: 'outline',
+      className: 'h-auto min-h-12 px-6 py-3 text-base',
+    })}
+  >
+    Browse stories
+    <Icon name="heroicons:arrow-right" class="size-5" aria-hidden="true" />
+  </a>
+</section>
+
+{videoSearch.enabled && (
+  <div class="story-search-region">
+    <VideoSearch copy={videoSearch} client:idle />
+  </div>
+)}

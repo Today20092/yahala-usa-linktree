@@ -11,6 +11,8 @@ test('state grid expands on mobile and stays fully available on desktop', async 
   const toggle = coverage.getByRole('button')
   const items = coverage.locator('li')
   const count = await items.count()
+  // A stale asset glob silently renders a text-only grid.
+  await expect(items.locator('img[src]')).toHaveCount(count)
   if (page.viewportSize()!.width >= 768) {
     await expect(toggle).toBeHidden()
     await expect(coverage.getByRole('link')).toHaveCount(count + 1)

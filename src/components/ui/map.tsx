@@ -982,7 +982,7 @@ function ControlButton({
       className={cn(
         'flex size-8 items-center justify-center transition-colors',
         'first:rounded-t-md last:rounded-b-md',
-        'hover:bg-accent dark:hover:bg-accent/40',
+        'hover:bg-(--map-control-hover)',
         'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
         'disabled:pointer-events-none disabled:opacity-50',
       )}

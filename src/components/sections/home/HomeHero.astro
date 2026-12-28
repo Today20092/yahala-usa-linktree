@@ -1,0 +1,165 @@
+---
+import { Picture } from 'astro:assets'
+import { Icon } from 'astro-icon/components'
+import HeroTitle from '@/components/sections/home/HeroTitle.astro'
+import { buttonVariants } from '@/components/ui/button'
+import heroCover from '@/assets/yahala-hero-cover.png'
+
+import { siteConfig, getBaseUrl } from '@/lib/site-config'
+import { latestEpisodePublished, latestEpisodeUrl } from './home-data'
+
+interface Props {
+  canonicalUrl: string
+}
+const { canonicalUrl } = Astro.props
+const { pageTitle, pageDescription, heroImageAlt } = siteConfig.site
+const baseUrl = getBaseUrl(import.meta.env.BASE_URL)
+---
+
+<p data-share-status role="status" aria-atomic="true" class="ui-meta"></p>
+<div class="desktop-hero-layout">
+  <section class="linktree-hero" aria-labelledby="profile-title">
+    <button
+      type="button"
+      class="linktree-hero__share"
+      aria-label="Share Ya Hala with Haithum"
+      data-share-page
+      data-share-title={pageTitle}
+      data-share-text={pageDescription}
+      data-share-url={canonicalUrl}
+    >
+      <Icon name="heroicons:arrow-up-tray" class="size-5" aria-hidden="true" />
+    </button>
+    <Picture
+      alt={heroImageAlt}
+      src={heroCover}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[640, 1080, 1500]}
+      sizes="(min-width: 76rem) 1152px, calc(100vw - clamp(40px, 6vw, 64px))"
+      class="linktree-hero__image"
+      decoding="async"
+      fetchpriority="high"
+      loading="eager"
+    />
+    <div class="linktree-hero__fade" aria-hidden="true"></div>
+  </section>
+
+  <div class="desktop-intro-panel">
+    <h1 id="profile-title" class="sr-only">
+      Ya Hala with Haithum ياهلا مع هيثم
+    </h1>
+    <section class="hero-intro" aria-labelledby="intro-title">
+      <h2 id="intro-title" class="ui-page-title mx-auto">
+        <HeroTitle text="Arab-American stories, coast to coast." />
+      </h2>
+      <p class="ui-body mx-auto mt-4 max-w-prose sm:text-[1.05rem]">
+        Meet the people behind Arab-American businesses and communities across
+        the United States. Introduce your business through a story with Ya Hala.{' '}
+        <a
+          href={`${baseUrl}about`}
+          class="text-primary font-semibold underline underline-offset-4"
+        >
+          Our story
+        </a>
+      </p>
+      <div class="hero-actions mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        {latestEpisodeUrl && (
+          <a
+            data-latest-link={latestEpisodePublished}
+            href={latestEpisodeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch latest episode (opens on YouTube)"
+            class={buttonVariants({
+              className: 'h-auto min-h-12 px-6 py-3 text-base',
+            })}
+          >
+            <Icon
+              name="youtube"
+              class="size-[1.125rem]"
+              aria-hidden="true"
+            />
+            Watch latest
+          </a>
+        )}
+        <a
+          href={`${baseUrl}contact`}
+          class={buttonVariants({
+            variant: 'outline',
+            className: 'h-auto min-h-12 px-6 py-3 text-base',
+          })}
+        >
+          {siteConfig.about.partnerCtaLabel}
+        </a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  ;(() => {
+    const shareButton = document.querySelector<HTMLElement>('[data-share-page]')
+    const shareStatus = document.querySelector<HTMLElement>(
+      '[data-share-status]',
+    )
+    if (!shareButton || !shareStatus) return
+    let sharing = false
+    const shareData = {
+      title: shareButton.dataset.shareTitle,
+      text: shareButton.dataset.shareText,
+      url: shareButton.dataset.shareUrl,
+    }
+    const fallbackShareText = [shareData.title, shareData.text, shareData.url]
+      .filter(Boolean)
+      .join('\n')
+
+    const copyLink = async () => {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(fallbackShareText)
+        shareStatus.textContent =
+          'Share text copied. You can paste it into a message.'
+        return
+      }
+      throw new Error('Clipboard unavailable')
+    }
+
+    shareButton.addEventListener('click', async () => {
+      if (sharing) return
+      sharing = true
+      shareButton.setAttribute('aria-disabled', 'true')
+      shareStatus.textContent = 'Preparing to share…'
+      try {
+        if (
+          navigator.share &&
+          (!navigator.canShare || navigator.canShare(shareData))
+        ) {
+          try {
+            await navigator.share(shareData)
+            shareStatus.textContent = 'Share completed.'
+            return
+          } catch (error) {
+            if (
+              error &&
+              typeof error === 'object' &&
+              'name' in error &&
+              error.name === 'AbortError'
+            ) {
+              shareStatus.textContent = 'Sharing canceled.'
+              return
+            }
+          }
+        }
+
+        try {
+          await copyLink()
+        } catch {
+          shareStatus.textContent = `Unable to share automatically. Copy this page address: ${shareData.url}`
+        }
+      } finally {
+        sharing = false
+        shareButton.removeAttribute('aria-disabled')
+      }
+    })
+  })()
+</script>

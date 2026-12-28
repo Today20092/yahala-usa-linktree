@@ -3,7 +3,10 @@ import { readFile } from 'node:fs/promises'
 import vm from 'node:vm'
 import { stripTypeScriptTypes } from 'node:module'
 
-const source = await readFile('src/pages/index.astro', 'utf8')
+const source = await readFile(
+  'src/components/sections/home/HomeHero.astro',
+  'utf8',
+)
 const script = source.match(
   /<script>\s*(;\(\(\) => \{\s*const shareButton[\s\S]*?)<\/script>/,
 )?.[1]

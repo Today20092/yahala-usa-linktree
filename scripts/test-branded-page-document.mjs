@@ -34,7 +34,7 @@ for (const page of pages) {
 
 const storiesPage = await readFile('src/pages/stories.astro', 'utf8')
 const navigation = await readFile(
-  'src/components/LandingNavigation.tsx',
+  'src/components/layout/LandingNavigation.tsx',
   'utf8',
 )
 

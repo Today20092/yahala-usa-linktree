@@ -1,7 +1,8 @@
 ---
 import '../styles.css'
 import '../atlas.css'
-import EditorialHeader from '../components/EditorialHeader.astro'
+import EditorialHeader from '../components/layout/EditorialHeader.astro'
+import SiteFooter from '../components/layout/SiteFooter.astro'
 
 import { cloudflareBeaconToken, getBaseUrl } from '../lib/site-config'
 
@@ -39,8 +40,13 @@ const themeColor = { light: '#f8f8fc', dark: '#10101c' } // ui-color-allow: brow
     <script is:inline>
       ;(() => {
         const key = 'theme'
-        // ui-color-allow: theme-color cannot read CSS variables; keep equal to --background in tokens.css.
-        const colors = { light: '#f8f8fc', dark: '#10101c' }
+        // Save the original media-specific colors before applying a stored override.
+        const metas = document.querySelectorAll('meta[name="theme-color"]')
+        const scheme = (meta) =>
+          meta.media.includes('dark') ? 'dark' : 'light'
+        const colors = Object.fromEntries(
+          Array.from(metas, (meta) => [scheme(meta), meta.content]),
+        )
         const media = matchMedia('(prefers-color-scheme: dark)')
         const root = document.documentElement
         const read = () => {
@@ -51,7 +57,15 @@ const themeColor = { light: '#f8f8fc', dark: '#10101c' } // ui-color-allow: brow
             return 'system'
           }
         }
-        const apply = (preference = read()) => {
+        const listeners = new Set()
+        let current = read()
+        const subscribe = (listener) => {
+          listeners.add(listener)
+          listener(current)
+          return () => listeners.delete(listener)
+        }
+        const apply = (preference) => {
+          current = preference
           const theme =
             preference === 'dark' || (preference === 'system' && media.matches)
               ? 'dark'
@@ -61,19 +75,11 @@ const themeColor = { light: '#f8f8fc', dark: '#10101c' } // ui-color-allow: brow
           root.classList.toggle('light', theme === 'light')
           root.style.colorScheme = theme
           root.dataset.themePreference = preference
-          document
-            .querySelectorAll('meta[name="theme-color"]')
-            .forEach((meta) => {
-              meta.content =
-                colors[
-                  preference === 'system'
-                    ? meta.media.includes('dark')
-                      ? 'dark'
-                      : 'light'
-                    : theme
-                ]
-            })
-          root.dispatchEvent(new CustomEvent('themechange'))
+          metas.forEach((meta) => {
+            meta.content =
+              colors[preference === 'system' ? scheme(meta) : theme]
+          })
+          listeners.forEach((listener) => listener(preference))
         }
         const set = (preference) => {
           try {
@@ -88,10 +94,15 @@ const themeColor = { light: '#f8f8fc', dark: '#10101c' } // ui-color-allow: brow
             ),
           )
         }
-        window.yahalaTheme = { read, set }
-        apply()
-        media.addEventListener('change', () => read() === 'system' && apply())
-        addEventListener('storage', (event) => event.key === key && apply())
+        window.yahalaTheme = { subscribe, set }
+        apply(current)
+        media.addEventListener(
+          'change',
+          () => current === 'system' && apply(current),
+        )
+        addEventListener('storage', (event) => {
+          if (event.key === key || event.key === null) apply(read())
+        })
       })()
     </script>
     <link rel="icon" href={`${baseUrl}favicon.ico`} sizes="32x32" />
@@ -124,6 +135,9 @@ const themeColor = { light: '#f8f8fc', dark: '#10101c' } // ui-color-allow: brow
     </a>
     <EditorialHeader />
     <slot />
+    <SiteFooter>
+      <slot name="footer" />
+    </SiteFooter>
     {cloudflareBeaconToken && (
       <script
         is:inline

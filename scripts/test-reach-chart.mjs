@@ -1,6 +1,61 @@
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import YAML from 'yaml'
+import { summarizeReach } from '../src/lib/reach-summary.ts'
+
+// The chart combines recorded totals. Follow links show only the Views metric.
+const fixture = summarizeReach({
+  updatedAt: '2026-12-27',
+  items: [
+    {
+      platform: 'YouTube',
+      metric: 'Views',
+      value: 1_100_000,
+      periodStart: '2026-01-01',
+      updatedAt: '2026-12-25',
+    },
+    { platform: 'YouTube', metric: 'Views', value: 300_000 },
+    { platform: 'TikTok', metric: 'Views', value: 600_000 },
+    { platform: 'TikTok', metric: 'Likes', value: 100_000 },
+  ],
+})
+assert.equal(fixture.total, 2_100_000)
+assert.equal(fixture.millions, 2)
+assert.equal(fixture.compactReach, '2M')
+assert.equal(fixture.platformViews('youtube'), 1_400_000)
+assert.equal(fixture.platformViews('tiktok'), 600_000)
+assert.equal(fixture.platformViews('missing'), 0)
+assert.deepEqual(fixture.platforms, [
+  {
+    platform: 'YouTube',
+    total: 1_400_000,
+    millions: 1,
+    share: 100,
+    period: 'Jan 1, 2026 – Dec 25, 2026',
+  },
+  {
+    platform: 'TikTok',
+    total: 700_000,
+    millions: 0,
+    share: 50,
+    period: 'Updated Dec 27, 2026',
+  },
+])
+const zero = summarizeReach({
+  updatedAt: '2026-12-27',
+  items: ['YouTube', 'Instagram'].map((platform) => ({
+    platform,
+    metric: 'Views',
+    value: 0,
+  })),
+})
+assert.deepEqual(
+  zero.platforms.map((row) => [row.platform, row.share]),
+  [
+    ['Instagram', 0],
+    ['YouTube', 0],
+  ],
+)
 
 const html = await readFile('dist/index.html', 'utf8')
 const { socialReach } = YAML.parse(await readFile('src/data/site.yaml', 'utf8'))
@@ -11,15 +66,17 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   timeZone: 'UTC',
 }).format
+const totals = new Map()
+for (const item of socialReach.items) {
+  totals.set(item.platform, (totals.get(item.platform) ?? 0) + item.value)
+}
 const expectedText = [
   formatNumber(
     socialReach.items.reduce((total, item) => total + item.value, 0),
   ),
-  ...socialReach.items.map((item) => formatNumber(item.value)),
+  ...[...totals.values()].map(formatNumber),
 ]
-const expectedPlatformCount = new Set(
-  socialReach.items.map((item) => item.platform),
-).size
+const expectedPlatformCount = totals.size
 
 if (!html.includes('data-reach-chart'))
   throw new Error('Production HTML is missing the audience chart')
@@ -40,13 +97,11 @@ const platformRows = [
     /<dt\b[^>]*>[\s\S]*?<span[^>]*>(YouTube|TikTok|Instagram|Facebook)<\/span>/g,
   ),
 ].map((match) => match[1])
-const totals = new Map()
-for (const item of socialReach.items) {
-  totals.set(item.platform, (totals.get(item.platform) ?? 0) + item.value)
-}
 assert.deepEqual(
   platformRows,
-  [...totals].sort((a, b) => b[1] - a[1]).map(([name]) => name),
+  [...totals]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([name]) => name),
 )
 assert.ok(html.includes('Recorded views, not unique viewers.'))
 const reach = html.match(/<aside\b[^>]*data-reach-card[\s\S]*?<\/aside>/)?.[0]
@@ -57,11 +112,10 @@ const total = socialReach.items.reduce((sum, item) => sum + item.value, 0)
 assert.ok(
   visibleReach.includes(formatNumber(Math.floor(total / 1_000_000)) + 'M+'),
 )
-for (const item of socialReach.items) {
+for (const [platform, value] of totals) {
+  const item = socialReach.items.find((entry) => entry.platform === platform)
   assert.ok(
-    visibleReach.includes(
-      formatNumber(Math.floor(item.value / 1_000_000)) + 'M+',
-    ),
+    visibleReach.includes(formatNumber(Math.floor(value / 1_000_000)) + 'M+'),
   )
   const end = formatDate(new Date(item.updatedAt ?? socialReach.updatedAt))
   const period = item.periodStart
@@ -80,6 +134,7 @@ const catalog = JSON.parse(
   await readFile('src/data/youtube-videos.json', 'utf8'),
 )
 const about = await readFile('dist/about/index.html', 'utf8')
+assert.ok(about.includes(`${summarizeReach(socialReach).compactReach}+ views`))
 const chart = about.match(
   /<section\b[^>]*data-most-watched-stories[\s\S]*?<\/section>/,
 )?.[0]

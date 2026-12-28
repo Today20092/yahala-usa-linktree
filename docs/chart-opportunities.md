@@ -7,7 +7,7 @@ Reviewed November 5, 2026. The first two recommendations are implemented for dev
 ## What the data can honestly show
 
 - [Site data](../src/data/site.yaml) records **155,359,353 video views** across Facebook, TikTok, Instagram, and YouTube, updated **June 22, 2026**. This is one snapshot with no verified reporting window. It does not measure unique people, followers, or deduplicated reach across platforms.
-- [ReachBadge](../src/components/ReachBadge.astro) already shows the total and four platform bars. [StoryCoverage](../src/components/StoryCoverage.astro) already adds linked top-five state bars beside the homepage map; [its counting logic](../src/lib/story-coverage.ts) counts distinct story IDs per state. These describe catalog/filming geography, not audience geography.
+- [ReachBadge](../src/components/sections/home/ReachBadge.astro) already shows the total and four platform bars. [StoryCoverage](../src/components/stories/StoryCoverage.astro) already adds linked top-five state bars beside the homepage map; [its counting logic](../src/lib/story-coverage.ts) counts distinct story IDs per state. These describe catalog/filming geography, not audience geography.
 - The [YouTube catalog](../src/data/youtube-videos.json) contains 442 valid video records, including 324 marked non-Short. Only 295 have numeric view counts, all non-Short, with metadata capture dates spanning June 9–November 5, 2026. A ranking today would mix old and newer observations and omit some stories.
 - [Visited-video assignments](../src/data/visited-videos.yaml) are location associations, not verified counts of distinct businesses or people. No historical reach series, follower series, or audience-location analytics were found in the inspected data.
 

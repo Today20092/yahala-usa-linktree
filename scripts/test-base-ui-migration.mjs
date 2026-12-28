@@ -13,7 +13,7 @@ const compiled = await build({
       import { Button } from './src/components/ui/button'
       import { Badge } from './src/components/ui/badge'
       import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './src/components/ui/accordion'
-      import SocialLinkButton from './src/components/SocialLinkButton'
+      import SocialLinkButton from './src/components/sections/home/SocialLinkButton'
 
       export const native = renderToStaticMarkup(<Button disabled variant="outline" size="lg">Retry</Button>)
       export const submit = renderToStaticMarkup(<Button type="submit">Search</Button>)

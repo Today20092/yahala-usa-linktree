@@ -12,6 +12,7 @@ const PALETTE_HUES =
 const UTILITY_PREFIXES =
   'bg|text|border(?:-[trblxyse])?|ring(?:-offset)?|outline|fill|stroke|from|via|to|divide|placeholder|decoration|accent|caret|shadow'
 
+const DARK_VARIANT = /(?<![\w-])dark:[\w!\[&-][^\s'"`;,]*/g
 const ARBITRARY_COLOR = new RegExp(
   String.raw`\b(?:${UTILITY_PREFIXES})-\[(?:#|rgba?\(|hsla?\(|oklch\(|oklab\(|color:)[^\]]*\]`,
   'g',
@@ -100,6 +101,12 @@ export function findRawColors(text, relative) {
       findings.push({ line: index + 1, message })
     }
 
+    for (const match of line.matchAll(DARK_VARIANT)) {
+      add(
+        match,
+        `theme-specific utility "${match[0]}". Use a token with light and dark values.`,
+      )
+    }
     for (const match of line.matchAll(ARBITRARY_COLOR)) {
       add(match, `arbitrary color value "${match[0]}". ${LITERAL_HINT}`)
     }

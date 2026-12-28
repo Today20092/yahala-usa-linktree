@@ -1,0 +1,36 @@
+---
+import BrandMarquee from '@/components/sections/home/BrandMarquee.astro'
+import ReachBadge from '@/components/sections/home/ReachBadge.astro'
+import VideoBentoGrid from '@/components/stories/VideoBentoGrid.astro'
+import VisitedPlacesMap from '@/components/sections/VisitedPlacesMap.astro'
+import TopicCards from '@/components/sections/TopicCards.astro'
+import { buildStories } from '@/lib/story-browser'
+import { resolveVisitedPlaces } from '@/lib/visited-places'
+
+import { siteConfig } from '@/lib/site-config'
+import { reach } from './home-data'
+
+const { visitedPlaces, collaborationBrands } = siteConfig
+const resolvedVisitedPlaces = resolveVisitedPlaces(visitedPlaces)
+const visitedStateCount = (resolvedVisitedPlaces.stateGroups ?? []).filter(
+  (group) => group.videoCount > 0,
+).length
+---
+
+<div class="desktop-primary-grid">
+  <ReachBadge
+    reach={reach}
+    highlights={[
+      { label: 'states visited', value: visitedStateCount },
+      { label: 'brand partners', value: collaborationBrands.length },
+    ]}
+  />
+</div>
+
+<BrandMarquee brands={collaborationBrands} />
+
+<VideoBentoGrid />
+
+<VisitedPlacesMap visitedPlaces={resolvedVisitedPlaces} />
+
+<TopicCards stories={buildStories(resolvedVisitedPlaces)} />
