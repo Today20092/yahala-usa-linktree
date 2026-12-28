@@ -1,65 +1,46 @@
 ---
-import { Icon } from 'astro-icon/components'
+import TopicAtlas from './TopicAtlas'
+import { countTopics } from '../lib/story-topics'
+import type { Story } from '../lib/story-browser'
 
-import { IconBadge } from './ui/icon-badge'
-
-const topics = [
-  {
-    title: 'Arab businesses & brands',
-    description:
-      'Founders, shops, products, and the work behind local success.',
-    icon: 'heroicons:building-storefront',
-  },
-  {
-    title: 'Halal food & markets',
-    description:
-      'Restaurants, food trucks, coffee, groceries, and halal spots.',
-    icon: 'heroicons:shopping-bag',
-  },
-  {
-    title: 'Immigrant success stories',
-    description:
-      'Journeys, first wins, hard lessons, and new lives in America.',
-    icon: 'heroicons:map',
-  },
-  {
-    title: 'Arab America neighborhoods',
-    description:
-      'Cities, communities, and Arab American life from coast to coast.',
-    icon: 'heroicons:globe-americas',
-  },
-]
+const { stories } = Astro.props as { stories: Story[] }
+const topics = countTopics(stories)
 ---
 
 <section
-  class="ui-section-block animate-fade-in-up mx-auto w-full max-w-xl px-4 text-left delay-500 sm:px-6"
+  id="topics"
+  class="ui-section-block scroll-mt-24 text-left"
   aria-labelledby="topics-title"
 >
   <div class="ui-section-header">
     <h2 id="topics-title" class="ui-section-title">
-      Stories From the Community
+      Explore by topic
     </h2>
+    <p class="ui-body mt-2 text-sm">
+      {stories.length} stories across {topics.length} topics. Each dot is a
+      story.
+    </p>
   </div>
-
-  <div class="divide-border grid grid-cols-1 divide-y sm:grid-cols-2 sm:divide-y-0">
-    {
-      topics.map((topic) => (
-        <article class="py-5 sm:px-5">
-          <div class="flex items-start gap-3">
-            <IconBadge tone="soft" shape="square" size="lg" aria-hidden="true">
-              <Icon name={topic.icon} class="size-5" />
-            </IconBadge>
-            <div class="min-w-0">
-              <h3 class="ui-card-title">
-                {topic.title}
-              </h3>
-              <p class="ui-meta mt-1.5 font-normal">
-                {topic.description}
-              </p>
-            </div>
-          </div>
-        </article>
-      ))
-    }
-  </div>
+  <TopicAtlas topics={topics} />
+  <a
+    class="text-foreground focus-visible:ring-ring mt-6 block py-2 text-center text-sm font-semibold underline underline-offset-4 focus-visible:ring-2"
+    href="/stories#topic-list"
+  >
+    Explore all {topics.length} topics →
+  </a>
 </section>
+
+<script>
+  // Hold the bloom until the atlas is on screen. Without script it plays on load.
+  for (const atlas of document.querySelectorAll('.topic-atlas')) {
+    atlas.toggleAttribute('data-waiting', true)
+    new IntersectionObserver(
+      ([entry], observer) => {
+        if (!entry.isIntersecting) return
+        atlas.removeAttribute('data-waiting')
+        observer.disconnect()
+      },
+      { threshold: 0.3 },
+    ).observe(atlas)
+  }
+</script>

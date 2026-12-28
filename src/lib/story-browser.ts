@@ -1,7 +1,15 @@
+import assignments from '../data/story-topics.json'
+import type { Topic } from './story-topics'
 import type { CityVideo, VisitedPlaces } from './site-config'
 import { sortVideosByPublishedDate } from './video-recency.js'
 import { youtubeVideosById } from './youtube-videos'
 import businessLocations from '../data/business-locations.json'
+
+const topics = new Map<string, Topic>(
+  Object.entries(assignments).flatMap(([topic, ids]) =>
+    ids.map((id) => [id, topic as Topic] as const),
+  ),
+)
 
 export type BusinessLocation = {
   name: string
@@ -11,6 +19,7 @@ export type BusinessLocation = {
 }
 
 export type Story = CityVideo & {
+  topic: Topic
   state: string
   city?: string
   location: string
@@ -65,7 +74,8 @@ export const buildStories = (visitedPlaces: VisitedPlaces): Story[] => {
           state,
           city,
           location,
-        }: Story) => ({
+        }: Omit<Story, 'topic'>) => ({
+          topic: topics.get(videoId ?? '') ?? 'more',
           videoId,
           url,
           title,
