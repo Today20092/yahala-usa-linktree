@@ -67,6 +67,8 @@ try {
     ['second'],
   )
   assert.equal(missing.latestEpisodeUrl, fallback)
+  assert.equal(missing.latestEpisodePublished, undefined)
+  assert.equal(missing.latestChannels[0].primary, false)
   assert.equal(
     missing.latestChannels[0].branding.logoSrc,
     '/preview/yahala-channel-logo-88.png',
@@ -77,6 +79,10 @@ try {
   assert.deepEqual(
     complete.latestChannels.map((card) => card.video.videoId),
     ['aaaaaaaaaaa', 'bbbbbbbbbbb'],
+  )
+  assert.deepEqual(
+    complete.latestChannels.map((card) => card.primary),
+    [true, false],
   )
   assert.equal(complete.latestEpisodeUrl, complete.latestChannels[0].video.url)
   assert.equal(
