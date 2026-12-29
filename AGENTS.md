@@ -13,7 +13,7 @@
 - After UI changes, follow [the accessibility test workflow](docs/accessibility-testing.md): cached source lint while editing, the focused browser check for changed interactions, and the default rendered gate before handoff. Shared-token/component changes also require affected consumers and themes. Record incomplete/manual checks; a passing scan is not full WCAG conformance.
 - `src/data/` holds site content and generated story catalogs; `scripts/` holds refresh, validation, and regression commands.
 - `src/worker.js` and `src/worker/` provide Cloudflare service behavior. For search provisioning or credentials, read [the search setup](docs/video-search-setup.md); Astro development serves the UI without emulating those bindings.
-- Follow [the Prettier configuration](prettier.config.cjs) when formatting touched files.
+- Format with `pnpm run format` ([Prettier configuration](prettier.config.cjs)); `pnpm run format:check` is part of `verify`.
 
 ## Cloudflare development deployment
 
@@ -48,7 +48,7 @@ For branch setup, pull requests, merging or cleanup, read [the Git workflow](doc
 
 Install the lockfile dependencies with `pnpm install --frozen-lockfile`; CI uses Node 22. Run commands from the repository root.
 
-For the CI baseline, read [the validation workflow](.github/workflows/ci.yml). Choose focused checks from [package scripts](package.json) for the behavior changed. Report checks actually run and their results separately from commands verified only by inspection.
+`pnpm run verify` is the one check: format, lint, types, data/UI validation, the Worker deploy dry run (`deploy:check`, no credentials needed), built-asset smoke, every `test:*` script and the full rendered accessibility suite. CI runs the same command, and `test:dependabot` fails when a new `test:*` or `validate:*` script is missing from it. It needs Playwright Chromium (`pnpm exec playwright install chromium`). While iterating, choose focused checks from [package scripts](package.json) for the behavior changed. Report checks actually run and their results separately from commands verified only by inspection.
 
 For example, `pnpm run test:visited-map` checks map behavior without running the whole suite. Accessibility regressions also have focused `scripts/test-*-accessibility.mjs` checks; run the relevant script directly with Node when changing those interactions.
 

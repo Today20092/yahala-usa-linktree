@@ -43,7 +43,12 @@
     "astro": "astro",
     "test:branch-workflow": "node scripts/test-branch-workflow.mjs",
     "test:dependabot": "node scripts/test-dependabot-automation.mjs",
-    "check": "astro sync && tsrs --noEmit --runExternalCode"
+    "check": "astro sync && tsrs --noEmit --runExternalCode",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "deploy:check": "astro build && wrangler deploy --dry-run --outdir .cache/dry-run",
+    "test": "pnpm run test:ui-validation && pnpm run test:contrast && pnpm run test:base-ui && pnpm run test:testimonials && pnpm run test:requests && pnpm run test:site-navigation && pnpm run test:accessibility && pnpm run test:locations && pnpm run test:youtube-id && pnpm run test:youtube-catalog && pnpm run test:video-search && pnpm run test:preview-smoke && pnpm run test:reach-chart && pnpm run test:atlas-polish && pnpm run test:motion-toggle && pnpm run test:visited-map && pnpm run test:story-coverage && pnpm run test:topic-atlas && pnpm run test:editorial-motion && pnpm run test:video-recency && pnpm run test:branded-document && pnpm run test:branch-workflow && pnpm run test:dependabot",
+    "verify": "pnpm run format:check && pnpm run lint:a11y && pnpm run check && pnpm run validate:data && pnpm run validate:ui && pnpm run deploy:check && pnpm run smoke:preview dist && pnpm run test && pnpm run test:a11y:full"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

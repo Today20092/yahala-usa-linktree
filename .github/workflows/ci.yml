@@ -34,27 +34,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Verify branch workflow boundaries
-        run: pnpm run test:branch-workflow
-
-      - name: Check Astro and TypeScript
-        run: pnpm run check
-
-      - name: Validate data
-        run: pnpm run validate:data
-
-      - name: Validate UI consistency
-        run: pnpm run validate:ui
-
-      - name: Check token contrast in light and dark
-        run: pnpm run test:contrast
-
-      - name: Lint accessibility
-        run: pnpm run lint:a11y
-
-      - name: Build site
-        run: pnpm run build
-
       - name: Cache accessibility browser
         uses: actions/cache@v5
         with:
@@ -64,8 +43,10 @@ jobs:
       - name: Install accessibility browser
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Test rendered accessibility
-        run: pnpm run test:a11y:full
+      # One command, the same one agents run locally: format, lint, types,
+      # validators, deploy dry run, built-asset smoke and every test.
+      - name: Verify
+        run: pnpm run verify
 
       - name: Upload accessibility failures
         if: failure()
@@ -79,30 +60,3 @@ jobs:
 
       - name: Check speed and accessibility with Lighthouse
         run: pnpm dlx @lhci/cli@0.16.0 autorun
-
-      - name: Run regression tests
-        run: |
-          pnpm run test:ui-validation
-          pnpm run test:base-ui
-          pnpm run test:testimonials
-          pnpm run test:requests
-          pnpm run test:site-navigation
-          pnpm run test:accessibility
-          pnpm run test:locations
-          pnpm run test:youtube-id
-          pnpm run test:youtube-catalog
-          pnpm run test:video-search
-          pnpm run test:preview-smoke
-          pnpm run test:reach-chart
-          pnpm run test:atlas-polish
-          pnpm run test:motion-toggle
-          pnpm run test:visited-map
-          pnpm run test:story-coverage
-          pnpm run test:topic-atlas
-          pnpm run test:editorial-motion
-          pnpm run test:video-recency
-          pnpm run test:branded-document
-          pnpm run test:dependabot
-
-      - name: Verify production assets
-        run: pnpm run smoke:preview dist

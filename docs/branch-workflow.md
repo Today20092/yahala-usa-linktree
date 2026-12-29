@@ -6,7 +6,7 @@
 
 1. Work in a worktree the host manages, based on current `origin/main`. A T3 Code thread on the main checkout moves itself with `t3_worktree_handoff` before editing; the project's worktree script runs `pnpm install --frozen-lockfile`. Without host worktree tools, use `git worktree add` and run `pnpm install --frozen-lockfile`.
 2. Commit work in progress instead of using `git stash`: stashes are shared by every worktree.
-3. Make and verify the change using the checks in [CI](../.github/workflows/ci.yml): type checking, data/UI validation, workflow checks, the `test:*` scripts, build and built-asset smoke verification. See [the accessibility workflow](accessibility-testing.md) for UI changes.
+3. Make the change and run `pnpm run verify`, the same command [CI](../.github/workflows/ci.yml) runs. See [the accessibility workflow](accessibility-testing.md) for UI changes.
 4. End every code task with a commit and a pull request to `main`, without being asked. Opening a PR is safe; only a merge deploys.
 5. Watch the PR's checks (`Validate and build`, `smoke`) and fix failures until they pass.
 6. Merge only when the user asks, with a merge commit. To merge without waiting, queue it: `gh pr merge --auto --merge`. GitHub merges once the required check passes.
