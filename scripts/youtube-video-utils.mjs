@@ -95,11 +95,7 @@ export const normalizeVideoMetadata = (video, existing = {}) => {
       video?.thumbnail ?? existing.thumbnail,
     ),
     published,
-    updated:
-      video?.updated ??
-      existing.updated ??
-      published ??
-      '',
+    updated: video?.updated ?? existing.updated ?? published ?? '',
     channelId: video?.channelId ?? existing.channelId ?? '',
     channelTitle: video?.channelTitle ?? existing.channelTitle ?? '',
     duration: video?.duration ?? existing.duration ?? '',
@@ -116,9 +112,10 @@ export const normalizeVideoMetadata = (video, existing = {}) => {
     viewCount: Number.isFinite(viewCount) ? viewCount : undefined,
     fullMetadataFetchedAt:
       video?.fullMetadataFetchedAt ?? existing.fullMetadataFetchedAt,
-    isShort: video?.isShort === true || existing.isShort === true
-      ? true
-      : video?.isShort ?? existing.isShort,
+    isShort:
+      video?.isShort === true || existing.isShort === true
+        ? true
+        : (video?.isShort ?? existing.isShort),
     width: video?.width ?? existing.width,
     height: video?.height ?? existing.height,
   }
@@ -241,23 +238,32 @@ export const regularVideosFromPlaylist = (playlist) => {
   if (!/\/videos\/?$/.test(playlist?.webpage_url ?? '')) {
     throw new Error('Regular uploads must come from the channel Videos tab')
   }
-  return uniqueVideos((playlist.entries ?? [])
-    .filter((video) => /^[\w-]{11}$/.test(video?.id ?? '') &&
-      !video.url?.includes('/shorts/'))
-    .map((video) => normalizeVideoMetadata({
-      videoId: video.id,
-      title: video.title,
-      thumbnail: video.thumbnail,
-      isShort: false,
-    })))
+  return uniqueVideos(
+    (playlist.entries ?? [])
+      .filter(
+        (video) =>
+          /^[\w-]{11}$/.test(video?.id ?? '') &&
+          !video.url?.includes('/shorts/'),
+      )
+      .map((video) =>
+        normalizeVideoMetadata({
+          videoId: video.id,
+          title: video.title,
+          thumbnail: video.thumbnail,
+          isShort: false,
+        }),
+      ),
+  )
 }
 
 export const videosFromVideosTab = async (videosUrl) => {
   if (!videosUrl) return []
 
-  const { stdout } = await execFileAsync('yt-dlp', [
-    '--ignore-config', '--flat-playlist', '--dump-single-json', videosUrl,
-  ], { maxBuffer: 1024 * 1024 * 32 })
+  const { stdout } = await execFileAsync(
+    'yt-dlp',
+    ['--ignore-config', '--flat-playlist', '--dump-single-json', videosUrl],
+    { maxBuffer: 1024 * 1024 * 32 },
+  )
   return regularVideosFromPlaylist(JSON.parse(stdout))
 }
 

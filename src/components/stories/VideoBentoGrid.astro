@@ -38,10 +38,13 @@ type VisitedVideoCatalog = {
   }[]
 }
 
-const bentoImageModules = import.meta.glob('../../bento/*.{png,jpg,jpeg,webp}', {
-  eager: true,
-  import: 'default',
-})
+const bentoImageModules = import.meta.glob(
+  '../../bento/*.{png,jpg,jpeg,webp}',
+  {
+    eager: true,
+    import: 'default',
+  },
+)
 
 const youtubeChannelUrl =
   siteConfig.socialLinks.find((link) => link.id === 'youtube')?.url ??

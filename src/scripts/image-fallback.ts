@@ -24,9 +24,9 @@ function enhanceImage(image: HTMLImageElement) {
 }
 
 function initImageFallbacks() {
-  document.querySelectorAll<HTMLImageElement>(`img[${FALLBACK_ATTR}]`).forEach(
-    enhanceImage,
-  )
+  document
+    .querySelectorAll<HTMLImageElement>(`img[${FALLBACK_ATTR}]`)
+    .forEach(enhanceImage)
 }
 
 if (document.readyState === 'loading') {

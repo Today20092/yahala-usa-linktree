@@ -6,7 +6,12 @@ import {
   Trash2Icon,
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode, type RefObject } from 'react'
-import { Alert, AlertAction, AlertDescription, AlertTitle } from '../../components/ui/alert'
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from '../../components/ui/alert'
 import {
   AlertDialog,
   AlertDialogClose,
@@ -18,7 +23,10 @@ import {
 } from '../../components/ui/alert-dialog'
 import { Badge } from '../../components/ui/badge'
 import { Button } from '../../components/ui/button'
-import { Collapsible, CollapsibleTrigger } from '../../components/ui/collapsible'
+import {
+  Collapsible,
+  CollapsibleTrigger,
+} from '../../components/ui/collapsible'
 import { Empty, EmptyDescription, EmptyTitle } from '../../components/ui/empty'
 import { Menu, MenuPopup, MenuTrigger } from '../../components/ui/menu'
 import { Skeleton } from '../../components/ui/skeleton'

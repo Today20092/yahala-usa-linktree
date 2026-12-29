@@ -1,0 +1,22 @@
+# Vendored agent tooling and tool state
+.agents/
+.claude/
+.codebase-memory/
+.codex/
+.hallmark/
+.impeccable/
+.migration/
+skills-lock.json
+
+# Generated output, lockfiles and patches
+artifacts/
+patches/
+pnpm-lock.yaml
+public/
+# Written by the update:* scripts; formatting them would fight the refresh automation.
+src/data/*.json
+src/data/visited-videos.yaml
+
+# shortcut: README.md has uncommitted edits in the main checkout, so the whole-repo
+# format skipped it; remove this line and run `pnpm run format` once that work lands.
+README.md

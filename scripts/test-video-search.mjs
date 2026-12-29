@@ -83,8 +83,7 @@ assert.equal(writes.at(-1)[1].reason, null)
 const eligibleVideoIds = Object.values(youtubeVideos)
   .filter(
     (video) =>
-      video.channelId === 'UC26OIuJ19EH6HF6uRJ-N_2A' &&
-      video.isShort === false,
+      video.channelId === 'UC26OIuJ19EH6HF6uRJ-N_2A' && video.isShort === false,
   )
   .map((video) => video.videoId)
 const verifiedVideoId = eligibleVideoIds[0]
@@ -94,7 +93,9 @@ const statusSearchEnvironment = {
   TRANSCRIPTS_R2: {
     get: async (key) => {
       if (key === `transcripts/${verifiedVideoId}.json`) {
-        return { json: async () => ({ ...storedTranscript, videoId: verifiedVideoId }) }
+        return {
+          json: async () => ({ ...storedTranscript, videoId: verifiedVideoId }),
+        }
       }
       if (key === `manifests/${verifiedVideoId}.json`) {
         return {
@@ -107,7 +108,10 @@ const statusSearchEnvironment = {
       }
       if (key.startsWith('manifests/')) {
         return {
-          json: async () => ({ status: 'skipped', reason: 'captions-unavailable' }),
+          json: async () => ({
+            status: 'skipped',
+            reason: 'captions-unavailable',
+          }),
         }
       }
       return null
@@ -127,7 +131,10 @@ const statusResponse = await statusSearch.status(
 const statusPayload = await statusResponse.json()
 assert.equal(statusPayload.searchReady, true)
 assert.equal(statusPayload.counts.verified, 1)
-assert.equal(statusPayload.counts.excludedNoCaptions, eligibleVideoIds.length - 1)
+assert.equal(
+  statusPayload.counts.excludedNoCaptions,
+  eligibleVideoIds.length - 1,
+)
 assert.equal(statusPayload.incompleteVideos.length, 0)
 assert.equal(statusWrites.at(-1)[0], 'coverage/latest.json')
 
@@ -146,9 +153,9 @@ statusSearchEnvironment.AI = {
 }
 statusSearchEnvironment.VECTORIZE.upsert = async (vectors) =>
   repairedVectors.push(...vectors)
-const repairResult = await createVideoSearch(statusSearchEnvironment).indexVideo(
-  verifiedVideoId,
-)
+const repairResult = await createVideoSearch(
+  statusSearchEnvironment,
+).indexVideo(verifiedVideoId)
 assert.equal(repairResult.status, 'indexed')
 assert.equal(repairedVectors.length, chunks.length)
 

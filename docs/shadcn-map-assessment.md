@@ -8,14 +8,14 @@ Implemented November 5: homepage replacement and `/stories?view=map`, city popup
 
 Source inspection found one interactive map implementation in `src`: `VisitedPlacesLeafletMap.tsx`, mounted through `VisitedPlacesMap.astro` on the homepage. It uses Leaflet directly with OpenStreetMap raster tiles. The state selector underneath is navigation, not a separate mapping plugin.
 
-| Location | Proposed use | Priority and work |
-| --- | --- | --- |
-| Homepage visited-places section | Replace the existing map with shadcn-map core, vector basemap, branded markers, tooltips, zoom and optional fullscreen controls | First migration; reuse current coordinates and city-to-story links |
-| Homepage markers | Optional city popup with a story count and “Browse stories” link | Follow-up enhancement; derive counts from resolved city stories, since map marker props currently contain only location and label |
-| `/stories` browser | Optional map/list view, with marker selection updating state/city filters and the URL | Best new placement; extend the existing browser rather than creating a separate catalog |
-| Filtered state/city views within `/stories` | Fit the same map to the selected locations and highlight the active city | Part of the story map, not new pages; requires passing resolved place coordinates into the browser |
-| Dense groups of city markers | Cluster nearby cities when useful at national zoom | Optional; cluster counts represent city markers, not story totals, unless explicitly customized |
-| Future individual story/location pages | Small location map with nearby stories | Conditional on adding those pages and reliable location data; no existing individual story route was identified in this review |
+| Location                                    | Proposed use                                                                                                                    | Priority and work                                                                                                                 |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Homepage visited-places section             | Replace the existing map with shadcn-map core, vector basemap, branded markers, tooltips, zoom and optional fullscreen controls | First migration; reuse current coordinates and city-to-story links                                                                |
+| Homepage markers                            | Optional city popup with a story count and “Browse stories” link                                                                | Follow-up enhancement; derive counts from resolved city stories, since map marker props currently contain only location and label |
+| `/stories` browser                          | Optional map/list view, with marker selection updating state/city filters and the URL                                           | Best new placement; extend the existing browser rather than creating a separate catalog                                           |
+| Filtered state/city views within `/stories` | Fit the same map to the selected locations and highlight the active city                                                        | Part of the story map, not new pages; requires passing resolved place coordinates into the browser                                |
+| Dense groups of city markers                | Cluster nearby cities when useful at national zoom                                                                              | Optional; cluster counts represent city markers, not story totals, unless explicitly customized                                   |
+| Future individual story/location pages      | Small location map with nearby stories                                                                                          | Conditional on adding those pages and reliable location data; no existing individual story route was identified in this review    |
 
 Keep the state dropdown, story lists, and content with no coordinates usable independently of the map. State-only story assignments should not become falsely precise city pins. Existing coordinates represent places, not necessarily filming addresses.
 

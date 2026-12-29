@@ -53,12 +53,12 @@ promotion and deployment remain separate decisions under the repository workflow
 
 ### Separate the measurements
 
-| Question | Suitable evidence | Important distinction |
-| --- | --- | --- |
-| Is channel activity growing? | Views earned per calendar month | A lifetime total is not a monthly series. |
-| Is the audience growing? | Subscribers/followers gained and lost per period | Public follower totals may be rounded; views are not people. |
-| How many people see the work? | Platform-reported reach or unique viewers for a stated period, when available | Do not sum platform audiences or daily unique counts into a deduplicated audience. |
-| Are collaborations expanding? | Distinct verified brands and first-collaboration dates | A logo list without dates cannot establish historical growth; distinguish collaborations from businesses merely featured. |
+| Question                      | Suitable evidence                                                             | Important distinction                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Is channel activity growing?  | Views earned per calendar month                                               | A lifetime total is not a monthly series.                                                                                 |
+| Is the audience growing?      | Subscribers/followers gained and lost per period                              | Public follower totals may be rounded; views are not people.                                                              |
+| How many people see the work? | Platform-reported reach or unique viewers for a stated period, when available | Do not sum platform audiences or daily unique counts into a deduplicated audience.                                        |
+| Are collaborations expanding? | Distinct verified brands and first-collaboration dates                        | A logo list without dates cannot establish historical growth; distinguish collaborations from businesses merely featured. |
 
 Recommended first candidate, subject to the usefulness decision: monthly YouTube
 views, net subscriber growth, and dated collaboration milestones. Add other

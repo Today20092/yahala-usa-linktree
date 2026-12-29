@@ -12,10 +12,10 @@ A migration must preserve maintainer-authored data and explain any required conf
 
 Apply [Semantic Versioning 2.0.0](https://semver.org/) to that contract. Select the highest required increment in a release batch.
 
-| Change | At 1.0 and later | During 0.y.z development |
-| --- | --- | --- |
-| Compatible fix or small UI refinement | Patch | Patch |
-| Compatible new functionality | Minor | Minor |
+| Change                                                         | At 1.0 and later                     | During 0.y.z development                                          |
+| -------------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------- |
+| Compatible fix or small UI refinement                          | Patch                                | Patch                                                             |
+| Compatible new functionality                                   | Minor                                | Minor                                                             |
 | Breaking route, workflow, configuration, or integration change | Major, with migration/recovery notes | Minor, with explicit breaking-change and migration/recovery notes |
 
 Reset lower components when incrementing a higher component. UI additions follow the functionality rule; visual size does not determine compatibility. Documentation-only changes can accompany the next application release. Routine catalog refreshes and deployments do not automatically require a version change; track their source revision separately. Once a version is released, changed release contents require a new version.
@@ -43,7 +43,7 @@ Deployment does not publish a version tag or GitHub release. Record the source r
 
 1. Identify the reviewed source revision and its intended version/readiness. Synchronize package and lockfile identities to an unused version. Preserve historical release records.
 2. Prepare release notes with changed behavior, breaking changes, migration/recovery, and known limitations. Check current status/help wording against the intended readiness. Identify the actual artifact or source revision being verified.
-3. Run `pnpm install --frozen-lockfile`, then every check in [CI](../.github/workflows/ci.yml), including `pnpm run check`, the data/UI validations, `pnpm run test:branch-workflow`, the full regression-test block, `pnpm run build`, and `pnpm run smoke:preview dist`. Add focused behavior checks appropriate to the change. Record actual results and browser/device checks separately; a build does not establish real viewer behavior.
+3. Run `pnpm install --frozen-lockfile`, then `pnpm run verify`, the command [CI](../.github/workflows/ci.yml) runs. Add focused behavior checks appropriate to the change. Record actual results and browser/device checks separately; a build does not establish real viewer behavior.
 4. Inspect current automation for branch triggers, hard-coded versions, prerelease flags, notes, and channels. Review resulting candidate metadata before publication. Confirm source identity and intended promotion destination before any push that can deploy.
 5. Follow the preview/production authorization boundaries in [AGENTS.md](../AGENTS.md). Use its pinned preview configuration for authorized development deployments. Tags, production deployment, and publication require scope covering those actions.
 6. After an authorized publication, verify the public version or deployed revision and actual viewer workflows. Record publication separately from preparation and authorization, including any checks omitted or failed.

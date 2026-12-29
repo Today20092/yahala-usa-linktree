@@ -3,7 +3,10 @@ import { readFile } from 'node:fs/promises'
 import { stripTypeScriptTypes } from 'node:module'
 import { runInNewContext } from 'node:vm'
 
-const source = await readFile('src/components/sections/about/EditorialMotion.astro', 'utf8')
+const source = await readFile(
+  'src/components/sections/about/EditorialMotion.astro',
+  'utf8',
+)
 const script = stripTypeScriptTypes(
   source.match(/<script>([\s\S]*?)<\/script>/)[1],
 )
