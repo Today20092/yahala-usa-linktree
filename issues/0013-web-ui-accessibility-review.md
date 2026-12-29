@@ -4,14 +4,14 @@ Reviewed 2026-11-05 against [the specification](0013-web-ui-accessibility.md), a
 
 ## Implemented outcomes
 
-| Criteria | Review result |
-| --- | --- |
-| A1–A2 | State selection requires explicit navigation; browser Ctrl+wheel is preserved; failed map is inert/hidden; larger marker/zoom targets and focus styling. |
-| A3–A4 | Story pagination announces visible counts and moves focus to newly added content; search has visible label, headings, specific links, concise announcements and duplicate-request protection. |
-| A5–A6 | Shared controls/header wrap; shared skip link targets focusable main on all three routes. |
-| A7–A9 | Paused/reduced-motion brands wrap; QR supports command semantics, Space, native modal focus and return; Stories has no-JS fallback. |
-| A10 | Share has persistent visible status, duplicate guard, cancellation and manual recovery. |
-| A11–A14 | Privacy/About foreground opacity removed; reach statistics use valid description lists; paused/reduced/focused story rows expose unique wrapping content. |
+| Criteria | Review result                                                                                                                                                                                 |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1–A2    | State selection requires explicit navigation; browser Ctrl+wheel is preserved; failed map is inert/hidden; larger marker/zoom targets and focus styling.                                      |
+| A3–A4    | Story pagination announces visible counts and moves focus to newly added content; search has visible label, headings, specific links, concise announcements and duplicate-request protection. |
+| A5–A6    | Shared controls/header wrap; shared skip link targets focusable main on all three routes.                                                                                                     |
+| A7–A9    | Paused/reduced-motion brands wrap; QR supports command semantics, Space, native modal focus and return; Stories has no-JS fallback.                                                           |
+| A10      | Share has persistent visible status, duplicate guard, cancellation and manual recovery.                                                                                                       |
+| A11–A14  | Privacy/About foreground opacity removed; reach statistics use valid description lists; paused/reduced/focused story rows expose unique wrapping content.                                     |
 
 ## Executed validation
 

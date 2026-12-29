@@ -15,51 +15,51 @@ No finding here is a usability-test result. Statements about visitor impact are 
 
 ## 1. Route and state coverage
 
-| Route | Source read | Rendered (phone / desktop) | States considered from source | Not covered |
-| --- | --- | --- | --- | --- |
-| `/` | `src/pages/index.astro` (all 661 lines) + all imported sections | see "Checks run" | latest video present/absent (`index.astro:79-81,255`), video search enabled/disabled (`402-410`), visited places empty (`VisitedPlacesMap.astro:19`), share success/cancel/fallback (`594-660`) | real share sheet, analytics beacon on |
-| `/about` | `src/pages/about.astro` (all 333 lines), `MostWatchedStories`, `EditorialMotion` (structure) | see "Checks run" | static content only | scroll-driven reading progress in browsers without `animation-timeline` |
-| `/stories` | `src/pages/stories.astro`, `StoryBrowser.tsx` structure (lines 120-310) | see "Checks run" | no-JS fallback (`stories.astro:59-68`), empty results (`StoryBrowser.tsx:296-310`), map/list view toggle (`162`) | URL-shared filter deep links in a real share |
-| `/contact` | `src/pages/contact.astro` (all 83 lines), `PartnershipForm.tsx` intro, form shell, draft and contact links | see "Checks run" | direct-send vs. draft mode (`contact.astro:13-15,76-80`; `PartnershipForm.tsx:228-233`), error and draft states (`~395-430`) | real submission (prohibited), Turnstile challenge |
-| Shell | `BrandedPageDocument.astro`, `EditorialHeader.astro`, `LandingNavigation.tsx`, `MotionToggle.astro`, `TextReveal.astro` | see "Checks run" | mobile hide-on-scroll header (`EditorialHeader.astro:34-78`) | real touch scrolling on a device |
+| Route      | Source read                                                                                                             | Rendered (phone / desktop) | States considered from source                                                                                                                                                                   | Not covered                                                             |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `/`        | `src/pages/index.astro` (all 661 lines) + all imported sections                                                         | see "Checks run"           | latest video present/absent (`index.astro:79-81,255`), video search enabled/disabled (`402-410`), visited places empty (`VisitedPlacesMap.astro:19`), share success/cancel/fallback (`594-660`) | real share sheet, analytics beacon on                                   |
+| `/about`   | `src/pages/about.astro` (all 333 lines), `MostWatchedStories`, `EditorialMotion` (structure)                            | see "Checks run"           | static content only                                                                                                                                                                             | scroll-driven reading progress in browsers without `animation-timeline` |
+| `/stories` | `src/pages/stories.astro`, `StoryBrowser.tsx` structure (lines 120-310)                                                 | see "Checks run"           | no-JS fallback (`stories.astro:59-68`), empty results (`StoryBrowser.tsx:296-310`), map/list view toggle (`162`)                                                                                | URL-shared filter deep links in a real share                            |
+| `/contact` | `src/pages/contact.astro` (all 83 lines), `PartnershipForm.tsx` intro, form shell, draft and contact links              | see "Checks run"           | direct-send vs. draft mode (`contact.astro:13-15,76-80`; `PartnershipForm.tsx:228-233`), error and draft states (`~395-430`)                                                                    | real submission (prohibited), Turnstile challenge                       |
+| Shell      | `BrandedPageDocument.astro`, `EditorialHeader.astro`, `LandingNavigation.tsx`, `MotionToggle.astro`, `TextReveal.astro` | see "Checks run"           | mobile hide-on-scroll header (`EditorialHeader.astro:34-78`)                                                                                                                                    | real touch scrolling on a device                                        |
 
 Not read in full: `VideoBentoGrid.astro` internals beyond header and motion CSS, `VideoSearch.tsx` result rendering, `LatestChannelVideo.astro`, `ReachBadge.astro` body, `BrandMarquee.astro` logo markup, `src/styles.css`, `src/atlas.css`, `src/styles/home.css`. Findings about those files are limited to the lines cited.
 
 ## 2. Component and section inventory
 
-| Block | File | Consumers (verified by import/markup read) | Classification |
-| --- | --- | --- | --- |
-| Document shell + skip link | `src/layouts/BrandedPageDocument.astro:50-55` | all four pages | KEEP |
-| Site header + primary nav | `EditorialHeader.astro:9-32`, `LandingNavigation.tsx:15-21` | shell (all pages) | KEEP; IMPROVE (F7) |
-| Motion toggle | `MotionToggle.astro` | `index.astro:253`, `BrandMarquee.astro:28`, `VideoBentoGrid.astro:8,343`, `about.astro:149`, `stories.astro:51` | IMPROVE (F2) |
-| Animated heading text | `TextReveal.astro` | index (247, 378, 399), about (113, 181, 199), stories (42) | KEEP (sr-only full text at `TextReveal.astro:12`) |
-| Home hero image + share button | `index.astro:206-236, 594-660` | `/` | KEEP |
-| Home intro + CTAs | `index.astro:242-275` | `/` | IMPROVE (F4, F9) |
-| Follow / social links | `index.astro:277-311`, `SocialLinkButton.tsx` | `/` | KEEP (core link-hub task) |
-| Latest video per channel | `index.astro:315-359`, `LatestChannelVideo.astro` | `/` | KEEP |
-| Topic cards | `TopicCards.astro` | `index.astro:361` | REMOVE CANDIDATE / MERGE (F8) |
-| Reach badge | `ReachBadge.astro` | `index.astro:365` | MERGE/REUSE with about reach aside (F6) |
-| Home "about" teaser | `index.astro:371-385` | `/` | IMPROVE (F9) |
-| Brand marquee | `BrandMarquee.astro` | `index.astro:388` | KEEP; IMPROVE (F2) |
-| Video bento motion rows | `VideoBentoGrid.astro` | `index.astro:390` | UNCERTAIN (F2, F10) |
-| "Explore more stories" header-only section | `index.astro:392-407` | `/` | IMPROVE (F5) |
-| Video search | `VideoSearch.tsx` | `index.astro:410` (when enabled) | KEEP |
-| Most Viewed Episodes | `FeaturedEpisodes.astro` | `index.astro:412` | MERGE/REUSE with `MostWatchedStories` (F10) |
-| Visited places map + explorer + coverage | `VisitedPlacesMap.astro`, `VisitedPlacesExplorer.tsx`, `StoryCoverage.astro` | `index.astro:415` | IMPROVE / UNCERTAIN (F11) |
-| Contact CTA band | `index.astro:417-437`, `about.astro:276-314` | `/`, `/about` | MERGE/REUSE (F3) |
-| Footer | `index.astro:439-474`, `about.astro:317-332`, `contact.astro:62-82`; none on `/stories` | three pages | MERGE/REUSE (F1) |
-| QR code dialog | `QrCodeButton.astro` | `index.astro:460` | KEEP (home only) |
-| Theme script | `index.astro:477-563` | `/` | REMOVE CANDIDATE (F12) |
-| About hero | `about.astro:98-169` | `/about` | KEEP; IMPROVE (F4) |
-| About split sections (journey, mission) | `about.astro:171-189, 219-237` | `/about` | KEEP; shares a layout with `MostWatchedStories.astro:24-37` (S2) |
-| About viewer value / principles | `about.astro:191-217, 239-261` | `/about` | KEEP; UNCERTAIN overlap with TopicCards (F8) |
-| Most-watched catalog stories | `MostWatchedStories.astro` | `about.astro:263` | KEEP; MERGE/REUSE (F10) |
-| About reach aside | `about.astro:265-274` | `/about` | MERGE/REUSE (F6) |
-| Stories page intro | `stories.astro:37-52` | `/stories` | IMPROVE (F4) |
-| Story Browser | `StoryBrowser.tsx` | `stories.astro:54-69` (`client:only`) | KEEP |
-| Contact intro + back link | `contact.astro:40-51` | `/contact` | IMPROVE (F4, F13) |
-| Partnership form intro | `PartnershipForm.tsx:186-210` | `contact.astro:54` | IMPROVE (F13) |
-| Partnership form | `PartnershipForm.tsx:212-430` | `contact.astro:54` | KEEP; IMPROVE (F14) |
+| Block                                      | File                                                                                    | Consumers (verified by import/markup read)                                                                      | Classification                                                   |
+| ------------------------------------------ | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Document shell + skip link                 | `src/layouts/BrandedPageDocument.astro:50-55`                                           | all four pages                                                                                                  | KEEP                                                             |
+| Site header + primary nav                  | `EditorialHeader.astro:9-32`, `LandingNavigation.tsx:15-21`                             | shell (all pages)                                                                                               | KEEP; IMPROVE (F7)                                               |
+| Motion toggle                              | `MotionToggle.astro`                                                                    | `index.astro:253`, `BrandMarquee.astro:28`, `VideoBentoGrid.astro:8,343`, `about.astro:149`, `stories.astro:51` | IMPROVE (F2)                                                     |
+| Animated heading text                      | `TextReveal.astro`                                                                      | index (247, 378, 399), about (113, 181, 199), stories (42)                                                      | KEEP (sr-only full text at `TextReveal.astro:12`)                |
+| Home hero image + share button             | `index.astro:206-236, 594-660`                                                          | `/`                                                                                                             | KEEP                                                             |
+| Home intro + CTAs                          | `index.astro:242-275`                                                                   | `/`                                                                                                             | IMPROVE (F4, F9)                                                 |
+| Follow / social links                      | `index.astro:277-311`, `SocialLinkButton.tsx`                                           | `/`                                                                                                             | KEEP (core link-hub task)                                        |
+| Latest video per channel                   | `index.astro:315-359`, `LatestChannelVideo.astro`                                       | `/`                                                                                                             | KEEP                                                             |
+| Topic cards                                | `TopicCards.astro`                                                                      | `index.astro:361`                                                                                               | REMOVE CANDIDATE / MERGE (F8)                                    |
+| Reach badge                                | `ReachBadge.astro`                                                                      | `index.astro:365`                                                                                               | MERGE/REUSE with about reach aside (F6)                          |
+| Home "about" teaser                        | `index.astro:371-385`                                                                   | `/`                                                                                                             | IMPROVE (F9)                                                     |
+| Brand marquee                              | `BrandMarquee.astro`                                                                    | `index.astro:388`                                                                                               | KEEP; IMPROVE (F2)                                               |
+| Video bento motion rows                    | `VideoBentoGrid.astro`                                                                  | `index.astro:390`                                                                                               | UNCERTAIN (F2, F10)                                              |
+| "Explore more stories" header-only section | `index.astro:392-407`                                                                   | `/`                                                                                                             | IMPROVE (F5)                                                     |
+| Video search                               | `VideoSearch.tsx`                                                                       | `index.astro:410` (when enabled)                                                                                | KEEP                                                             |
+| Most Viewed Episodes                       | `FeaturedEpisodes.astro`                                                                | `index.astro:412`                                                                                               | MERGE/REUSE with `MostWatchedStories` (F10)                      |
+| Visited places map + explorer + coverage   | `VisitedPlacesMap.astro`, `VisitedPlacesExplorer.tsx`, `StoryCoverage.astro`            | `index.astro:415`                                                                                               | IMPROVE / UNCERTAIN (F11)                                        |
+| Contact CTA band                           | `index.astro:417-437`, `about.astro:276-314`                                            | `/`, `/about`                                                                                                   | MERGE/REUSE (F3)                                                 |
+| Footer                                     | `index.astro:439-474`, `about.astro:317-332`, `contact.astro:62-82`; none on `/stories` | three pages                                                                                                     | MERGE/REUSE (F1)                                                 |
+| QR code dialog                             | `QrCodeButton.astro`                                                                    | `index.astro:460`                                                                                               | KEEP (home only)                                                 |
+| Theme script                               | `index.astro:477-563`                                                                   | `/`                                                                                                             | REMOVE CANDIDATE (F12)                                           |
+| About hero                                 | `about.astro:98-169`                                                                    | `/about`                                                                                                        | KEEP; IMPROVE (F4)                                               |
+| About split sections (journey, mission)    | `about.astro:171-189, 219-237`                                                          | `/about`                                                                                                        | KEEP; shares a layout with `MostWatchedStories.astro:24-37` (S2) |
+| About viewer value / principles            | `about.astro:191-217, 239-261`                                                          | `/about`                                                                                                        | KEEP; UNCERTAIN overlap with TopicCards (F8)                     |
+| Most-watched catalog stories               | `MostWatchedStories.astro`                                                              | `about.astro:263`                                                                                               | KEEP; MERGE/REUSE (F10)                                          |
+| About reach aside                          | `about.astro:265-274`                                                                   | `/about`                                                                                                        | MERGE/REUSE (F6)                                                 |
+| Stories page intro                         | `stories.astro:37-52`                                                                   | `/stories`                                                                                                      | IMPROVE (F4)                                                     |
+| Story Browser                              | `StoryBrowser.tsx`                                                                      | `stories.astro:54-69` (`client:only`)                                                                           | KEEP                                                             |
+| Contact intro + back link                  | `contact.astro:40-51`                                                                   | `/contact`                                                                                                      | IMPROVE (F4, F13)                                                |
+| Partnership form intro                     | `PartnershipForm.tsx:186-210`                                                           | `contact.astro:54`                                                                                              | IMPROVE (F13)                                                    |
+| Partnership form                           | `PartnershipForm.tsx:212-430`                                                           | `contact.astro:54`                                                                                              | KEEP; IMPROVE (F14)                                              |
 
 ## 3. Visitor tasks per page, and what helps versus adds friction
 
@@ -203,13 +203,13 @@ The five extraction proposals above are starting hypotheses, not approved APIs. 
 
 ### Commands [T]
 
-| Command | Result |
-| --- | --- |
-| `npm run validate:ui` | pass: "UI consistency check passed: 70 source files scanned." It did not flag F16 (`index.astro:261`) or the raw textarea (F14), so the validator does not cover those patterns. |
-| `npm run test:motion-toggle` | pass (text and scroll reveals, reduced motion, fallback) |
-| `npm run test:site-navigation` | pass (shared navigation, scroll direction, focus, reduced motion) |
-| `npm run test:branded-document` | pass |
-| `npm run test:story-coverage` | pass |
+| Command                         | Result                                                                                                                                                                           |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run validate:ui`           | pass: "UI consistency check passed: 70 source files scanned." It did not flag F16 (`index.astro:261`) or the raw textarea (F14), so the validator does not cover those patterns. |
+| `npm run test:motion-toggle`    | pass (text and scroll reveals, reduced motion, fallback)                                                                                                                         |
+| `npm run test:site-navigation`  | pass (shared navigation, scroll direction, focus, reduced motion)                                                                                                                |
+| `npm run test:branded-document` | pass                                                                                                                                                                             |
+| `npm run test:story-coverage`   | pass                                                                                                                                                                             |
 
 Commands run from PowerShell. Git Bash `npm` could not find `node.exe`, which is an environment problem, not a project failure.
 
@@ -219,12 +219,12 @@ Commands run from PowerShell. Git Bash `npm` could not find `node.exe`, which is
 - First fresh start (pid 2484): every route returned HTTP 500. `.astro/dev.log` showed `Cannot find module 'astro-seo'`, `astro/assets` and `shiki/dist/wasm.mjs`, which looks like `node_modules` changing during a concurrent install by another process. No reinstall was run. When checked again a little later, the packages were present.
 - Second start (pid 34804): all four routes returned 200. Counts from the server-rendered HTML:
 
-| Route | `<footer>` | motion toggles | h1 | h2 | `data-theme-option=` | `<section>` |
-| --- | --- | --- | --- | --- | --- | --- |
-| `/` | 1 | 3 | 1 | 13 | 0 | 12 |
-| `/about` | 1 | 1 | 1 | 6 | 0 | 7 |
-| `/stories` | 0 | 1 | 1 | 0 | 0 | 1 |
-| `/contact` | 1 | 0 | 1 | 1 | 0 | 1 |
+| Route      | `<footer>` | motion toggles | h1  | h2  | `data-theme-option=` | `<section>` |
+| ---------- | ---------- | -------------- | --- | --- | -------------------- | ----------- |
+| `/`        | 1          | 3              | 1   | 13  | 0                    | 12          |
+| `/about`   | 1          | 1              | 1   | 6   | 0                    | 7           |
+| `/stories` | 0          | 1              | 1   | 0   | 0                    | 1           |
+| `/contact` | 1          | 0              | 1   | 1   | 0                    | 1           |
 
 These counts confirm F1 (no footer on `/stories`), F2 (three toggles on `/`) and F12 (no theme controls are rendered). The single h2 on `/contact` is the PartnershipForm intro (F13).
 

@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
-import { newestEpisode, readEpisode, refreshEpisode } from '../src/worker/latest-episode.js'
+import {
+  newestEpisode,
+  readEpisode,
+  refreshEpisode,
+} from '../src/worker/latest-episode.js'
 import {
   deriveChannelCatalog,
   isValidYoutubePublishedDate,
@@ -16,27 +20,39 @@ const regularUploads = regularVideosFromPlaylist({
   entries: [
     { id: 'aaaaaaaaaaa', url: 'https://www.youtube.com/watch?v=aaaaaaaaaaa' },
     { id: 'bbbbbbbbbbb', url: 'https://www.youtube.com/shorts/bbbbbbbbbbb' },
-    { id: 'aaaaaaaaaaa' }, null,
+    { id: 'aaaaaaaaaaa' },
+    null,
   ],
 })
 if (regularUploads.length !== 1 || regularUploads[0].isShort !== false) {
   throw new Error('Only regular Videos-tab entries may be confirmed uploads')
 }
 try {
-  regularVideosFromPlaylist({ webpage_url: 'https://www.youtube.com/@YaHalaUSA/shorts' })
+  regularVideosFromPlaylist({
+    webpage_url: 'https://www.youtube.com/@YaHalaUSA/shorts',
+  })
   throw new Error('Expected the Shorts tab to be rejected')
 } catch (error) {
   if (!error.message.includes('must come from')) throw error
 }
-if (mergeVideoCache({ known: { videoId: 'known', isShort: true } }, [
-  { videoId: 'known', isShort: false },
-]).known.isShort !== true) {
-  throw new Error('Stale metadata must never undo a confirmed Short classification')
+if (
+  mergeVideoCache({ known: { videoId: 'known', isShort: true } }, [
+    { videoId: 'known', isShort: false },
+  ]).known.isShort !== true
+) {
+  throw new Error(
+    'Stale metadata must never undo a confirmed Short classification',
+  )
 }
 if (normalizeVideoMetadata({ videoId: 'unknown' }).isShort !== undefined) {
-  throw new Error('Unclassified feed videos must not default to regular uploads')
+  throw new Error(
+    'Unclassified feed videos must not default to regular uploads',
+  )
 }
-if (normalizeVideoMetadata({ videoId: 'known' }, { isShort: true }).isShort !== true) {
+if (
+  normalizeVideoMetadata({ videoId: 'known' }, { isShort: true }).isShort !==
+  true
+) {
   throw new Error('Metadata refreshes must preserve confirmed Shorts')
 }
 const result = deriveChannelCatalog({
@@ -124,7 +140,9 @@ if (
   youtubePublishedTimestamp('') ||
   youtubePublishedTimestamp('not-a-timestamp')
 ) {
-  throw new Error('Expected missing or invalid YouTube timestamps to stay empty')
+  throw new Error(
+    'Expected missing or invalid YouTube timestamps to stay empty',
+  )
 }
 
 // The homepage follows published full episodes even when the feed is out of order.
@@ -163,7 +181,10 @@ const originalFetch = globalThis.fetch
 try {
   const refresh = async (entries) => {
     globalThis.fetch = async () =>
-      new Response('<yt:channelId>test</yt:channelId>' + entries.replaceAll('2026-', '2020-'))
+      new Response(
+        '<yt:channelId>test</yt:channelId>' +
+          entries.replaceAll('2026-', '2020-'),
+      )
     await refreshEpisode(db, 'test')
   }
   await refresh(entry('bbbbbbbbbbb', 22))

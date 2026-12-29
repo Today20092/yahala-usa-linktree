@@ -57,7 +57,7 @@ None (can start immediately).
   existing email, security and search bindings.
 - Client URL: <https://yahalausa.net/testimonial/>. The API changed from HTTP 503
   to HTTP 200. The form remains public and `noindex`; review is `noindex,
-  nofollow` with `no-referrer` and clears its credential fragment.
+nofollow` with `no-referrer` and clears its credential fragment.
 - Submitted a clearly labeled bilingual technical test through the actual live
   form with real Turnstile. It showed success and persisted a pending row,
   confirming acceptance by the existing email sending binding. This does not

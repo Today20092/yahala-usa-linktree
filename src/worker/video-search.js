@@ -339,7 +339,8 @@ const embedTexts = async (env, texts) => {
 
 const indexTranscript = async (env, transcript, manifest = {}) => {
   const chunks = chunkTranscript(transcript.events ?? [])
-  if (!chunks.length) return skipVideo(env, transcript.videoId, 'empty-captions')
+  if (!chunks.length)
+    return skipVideo(env, transcript.videoId, 'empty-captions')
 
   const batchSize = 50
   for (let index = 0; index < chunks.length; index += batchSize) {
@@ -385,7 +386,11 @@ const indexTranscript = async (env, transcript, manifest = {}) => {
     embeddingModel: EMBEDDING_MODEL,
     indexedAt: new Date().toISOString(),
   })
-  return { videoId: transcript.videoId, status: 'indexed', chunkCount: chunks.length }
+  return {
+    videoId: transcript.videoId,
+    status: 'indexed',
+    chunkCount: chunks.length,
+  }
 }
 
 const processVideo = async (env, videoId) => {
@@ -463,10 +468,9 @@ const processVideo = async (env, videoId) => {
 
 const enqueueSync = async (env, maxVideos) => {
   const coverage = await auditCoverage(env)
-  const videoIds = coverage.incompleteVideos.map((video) => video.videoId).slice(
-    0,
-    maxVideos || Number.POSITIVE_INFINITY,
-  )
+  const videoIds = coverage.incompleteVideos
+    .map((video) => video.videoId)
+    .slice(0, maxVideos || Number.POSITIVE_INFINITY)
   let queued = 0
   let queueWriteLimitReached = false
   for (const videoId of videoIds) {

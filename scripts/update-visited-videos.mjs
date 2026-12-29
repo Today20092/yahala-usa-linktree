@@ -3,7 +3,10 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { promisify } from 'node:util'
 import { parse } from 'yaml'
 
-import { inferLocationForVideo, isConfidentNewPlace } from './location-utils.mjs'
+import {
+  inferLocationForVideo,
+  isConfidentNewPlace,
+} from './location-utils.mjs'
 import {
   addVisitedPlaces,
   getVisitedPlaceKeys,
@@ -23,12 +26,18 @@ import {
 const execFileAsync = promisify(execFile)
 const channelVideosUrl = 'https://www.youtube.com/@YaHalaUSA/videos'
 const outputPath = new URL('../src/data/visited-videos.yaml', import.meta.url)
-const videoCachePath = new URL('../src/data/youtube-videos.json', import.meta.url)
+const videoCachePath = new URL(
+  '../src/data/youtube-videos.json',
+  import.meta.url,
+)
 const geocodeCachePath = new URL(
   '../src/data/geocoded-locations.json',
   import.meta.url,
 )
-const latestPath = new URL('../src/data/latest-youtube-videos.json', import.meta.url)
+const latestPath = new URL(
+  '../src/data/latest-youtube-videos.json',
+  import.meta.url,
+)
 const refreshDescriptions = process.argv.includes('--refresh-descriptions')
 const youtubeRequestDelayMs = Number(
   process.env.YOUTUBE_REQUEST_DELAY_MS ?? 1500,
@@ -90,7 +99,9 @@ const fetchPlaylistVideos = async () => {
         isShort: false,
       }))
   } catch (error) {
-    console.warn(`Unable to fetch Ya Hala playlist with yt-dlp: ${error.message}`)
+    console.warn(
+      `Unable to fetch Ya Hala playlist with yt-dlp: ${error.message}`,
+    )
     return []
   }
 }
@@ -129,7 +140,9 @@ const fetchFullVideoMetadata = async (videoId) => {
       fullMetadataFetchedAt: new Date().toISOString(),
     }
   } catch (error) {
-    console.warn(`Unable to fetch full metadata for ${videoId}: ${error.message}`)
+    console.warn(
+      `Unable to fetch full metadata for ${videoId}: ${error.message}`,
+    )
     return null
   }
 }
@@ -218,7 +231,9 @@ const videosNeedingFullMetadata = allKeys
   .map((key) => key.replace(/^youtube:/, ''))
   .filter((videoId) => videoId && needsFullMetadata(videoId))
 
-console.log(`Fetching full metadata for ${videosNeedingFullMetadata.length} videos.`)
+console.log(
+  `Fetching full metadata for ${videosNeedingFullMetadata.length} videos.`,
+)
 
 const fullMetadataVideos = (
   await mapLimit(
@@ -314,11 +329,11 @@ const mergedAssignments = processedVideos.map(
       videoId,
       state:
         canUseHintedCity || locationHints?.state
-          ? locationHints?.state ?? ''
-          : existingAssignment?.state ?? '',
+          ? (locationHints?.state ?? '')
+          : (existingAssignment?.state ?? ''),
       city: canUseHintedCity
-        ? locationHints?.city ?? ''
-        : existingAssignment?.city ?? '',
+        ? (locationHints?.city ?? '')
+        : (existingAssignment?.city ?? ''),
     }
   },
 )

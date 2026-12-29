@@ -10,12 +10,12 @@ The tracker already has `issues/TEMPLATE.md` and `issues/README.md`; its policy 
 
 ## Prioritized recommendations
 
-| ID | File/section | Evidence and consequence | Proposed change |
-| --- | --- | --- | --- |
-| A | AGENTS.md: context-mode routing | It declares context-mode available and mandates its tools, but this session exposes none. An agent cannot follow that route. | Make routing conditional on tool availability; retain bounded, filtered output through the available execution tools as the fallback. |
-| B | AGENTS.md: opening overview | It calls the product a single-page site, while `src/pages/about.astro` and `src/pages/stories.astro` exist and CONTEXT.md names both workflows. | Describe the landing hub, About Page, and Story Browser; retain the site.yaml pointer. |
-| C | AGENTS.md: verification | `package.json` has focused checks; `.github/workflows/ci.yml` runs data/UI validation, location tests, and build. Current guidance only names build and dev-server checks. | Add a short pointer to the CI workflow for the baseline and package scripts for focused checks. State that commands were inspected, not executed here. |
-| D | AGENTS.md: release discovery | Package and lockfile versions agree at 0.0.1. There was no release guide. | Add: “For version selection, release-status wording or release preparation, read [the versioning policy](releasing.md).” In AGENTS.md the actual target must be `docs/releasing.md`. |
+| ID  | File/section                    | Evidence and consequence                                                                                                                                                   | Proposed change                                                                                                                                                                      |
+| --- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A   | AGENTS.md: context-mode routing | It declares context-mode available and mandates its tools, but this session exposes none. An agent cannot follow that route.                                               | Make routing conditional on tool availability; retain bounded, filtered output through the available execution tools as the fallback.                                                |
+| B   | AGENTS.md: opening overview     | It calls the product a single-page site, while `src/pages/about.astro` and `src/pages/stories.astro` exist and CONTEXT.md names both workflows.                            | Describe the landing hub, About Page, and Story Browser; retain the site.yaml pointer.                                                                                               |
+| C   | AGENTS.md: verification         | `package.json` has focused checks; `.github/workflows/ci.yml` runs data/UI validation, location tests, and build. Current guidance only names build and dev-server checks. | Add a short pointer to the CI workflow for the baseline and package scripts for focused checks. State that commands were inspected, not executed here.                               |
+| D   | AGENTS.md: release discovery    | Package and lockfile versions agree at 0.0.1. There was no release guide.                                                                                                  | Add: “For version selection, release-status wording or release preparation, read [the versioning policy](releasing.md).” In AGENTS.md the actual target must be `docs/releasing.md`. |
 
 The user selected all four recommendations. A–D are applied in AGENTS.md: conditional context-mode routing with a bounded-output fallback, the current site overview, verification pointers, and the release-policy pointer. Existing deployment boundaries and tracker/domain conventions remain intact.
 
@@ -23,16 +23,16 @@ The user selected all four recommendations. A–D are applied in AGENTS.md: cond
 
 The playbook was run against source revision `320b0c76e77512547114f6902a52bb744cd4e241` plus this worktree's uncommitted documentation and skill changes on October 25, 2026. This table records the current setup without replacing the linked policies.
 
-| Area | Status | Authoritative document or evidence |
-| --- | --- | --- |
-| Purpose and supported workflows | Existing; README corrected | [README](../README.md) and [domain context](../CONTEXT.md). |
-| Agent instructions | Selected improvements applied | [AGENTS.md](../AGENTS.md); A–D above. |
-| Setup and verification | Existing; navigation added | [Local development](../README.md#local-development), [CI](../.github/workflows/ci.yml), and [package scripts](../package.json). All 16 Node script paths exist. Commands were inspected, not executed in this audit. |
-| Specifications and tickets | Existing | [Tracker policy](agents/issue-tracker.md), [triage vocabulary](agents/triage-labels.md), [ticket template](../issues/TEMPLATE.md), and [tracker index](../issues/README.md). |
-| Domain language and decisions | Existing | [CONTEXT.md](../CONTEXT.md) and [consumer rules](agents/domain.md). No ADR directory exists; no new architectural decision requires one. |
-| Git integration and promotion | Development/main migration published | [Git workflow](branch-workflow.md) defines integration and promotion. GitHub's default is `main`; CI checks both branches and production deployment is restricted to `main`. |
-| Versioning and releases | Added earlier in this worktree | [Release policy](releasing.md), linked from AGENTS.md. Package and both root lockfile version fields agree at `0.0.1`. |
-| Documentation entry point | Updated | [Project guides](../README.md#project-guides) links to the existing setup, tracker, domain, release, and preview guides. |
+| Area                            | Status                               | Authoritative document or evidence                                                                                                                                                                                   |
+| ------------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Purpose and supported workflows | Existing; README corrected           | [README](../README.md) and [domain context](../CONTEXT.md).                                                                                                                                                          |
+| Agent instructions              | Selected improvements applied        | [AGENTS.md](../AGENTS.md); A–D above.                                                                                                                                                                                |
+| Setup and verification          | Existing; navigation added           | [Local development](../README.md#local-development), [CI](../.github/workflows/ci.yml), and [package scripts](../package.json). All 16 Node script paths exist. Commands were inspected, not executed in this audit. |
+| Specifications and tickets      | Existing                             | [Tracker policy](agents/issue-tracker.md), [triage vocabulary](agents/triage-labels.md), [ticket template](../issues/TEMPLATE.md), and [tracker index](../issues/README.md).                                         |
+| Domain language and decisions   | Existing                             | [CONTEXT.md](../CONTEXT.md) and [consumer rules](agents/domain.md). No ADR directory exists; no new architectural decision requires one.                                                                             |
+| Git integration and promotion   | Development/main migration published | [Git workflow](branch-workflow.md) defines integration and promotion. GitHub's default is `main`; CI checks both branches and production deployment is restricted to `main`.                                         |
+| Versioning and releases         | Added earlier in this worktree       | [Release policy](releasing.md), linked from AGENTS.md. Package and both root lockfile version fields agree at `0.0.1`.                                                                                               |
+| Documentation entry point       | Updated                              | [Project guides](../README.md#project-guides) links to the existing setup, tracker, domain, release, and preview guides.                                                                                             |
 
 ## Route decisions
 

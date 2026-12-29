@@ -7,7 +7,10 @@ import {
   XIcon,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import type { AdminTestimonial, TestimonialStatus } from '../../lib/testimonials'
+import type {
+  AdminTestimonial,
+  TestimonialStatus,
+} from '../../lib/testimonials'
 import {
   AccountBar,
   ConfirmDelete,
@@ -78,7 +81,8 @@ function Moderation() {
       '/api/admin/testimonials',
       'testimonials',
       import.meta.env.DEV
-        ? () => import('../../lib/admin-sample').then((m) => m.sampleTestimonials)
+        ? () =>
+            import('../../lib/admin-sample').then((m) => m.sampleTestimonials)
         : undefined,
     )
   const [tab, setTab] = useState<TestimonialStatus>('pending')

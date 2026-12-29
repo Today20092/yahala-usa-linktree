@@ -10,13 +10,13 @@ When unavailable, filter, count, parse and summarize with the available executio
 
 ## Route by operation
 
-| Need | Operation |
-| --- | --- |
+| Need                                       | Operation                                                                                                                                             |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Recover a decision after resume/compaction | Search prior context with `ctx_search`, using `sort: "timeline"` and a relevant source when known. No result means investigate from current evidence. |
-| Gather several command results | `ctx_batch_execute`, with descriptive labels and targeted search queries. |
-| Analyze, count, filter or compare data | `ctx_execute` or `ctx_execute_file`; print the answer and supporting locations, keeping raw inputs outside context. |
-| Extract web content | `ctx_fetch_and_index`, then `ctx_search`; use the required browser tool for interactive browser tasks. |
-| Keep material for later lookup | `ctx_index`, with a descriptive source label. |
+| Gather several command results             | `ctx_batch_execute`, with descriptive labels and targeted search queries.                                                                             |
+| Analyze, count, filter or compare data     | `ctx_execute` or `ctx_execute_file`; print the answer and supporting locations, keeping raw inputs outside context.                                   |
+| Extract web content                        | `ctx_fetch_and_index`, then `ctx_search`; use the required browser tool for interactive browser tasks.                                                |
+| Keep material for later lookup             | `ctx_index`, with a descriptive source label.                                                                                                         |
 
 Use JavaScript/Node built-ins for programmatic analysis; handle missing values and errors. Use shell execution only when the code matches the host shell. Small Git/filesystem operations and exact source reads for editing can use ordinary tools. Route shell output over 20 lines through context-mode rather than dumping it into context.
 

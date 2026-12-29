@@ -7,7 +7,12 @@ import { Checkbox } from '../../components/ui/checkbox'
 import { Form } from '../../components/ui/form'
 import { Rating } from '../../components/ui/rating'
 import { Spinner } from '../../components/ui/spinner'
-import { Field, FieldDescription, FieldError, FieldLabel } from '../../components/ui/field'
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from '../../components/ui/field'
 import { Input } from '../../components/ui/input'
 import { Textarea } from '../../components/ui/textarea'
 

@@ -10,13 +10,13 @@ The primary reference is the site's existing editorial shell, semantic tokens, s
 
 ## Critique from a first-time viewer's perspective
 
-| Before | Viewer effect | Implemented refinement |
-| --- | --- | --- |
-| “Stories can move a community forward” was the largest introduction. | The sentiment could belong to many brands; I still needed to identify the host. | Lead with “I'm Haithem Alqahaf,” his role, the existing channel description, and his real portrait. |
-| “From experience to influence” introduced the biography. | It did not tell me whether I would learn about his background or his motivation. | Use “Why I started Ya Hala” above the existing first-person origin story. |
-| Large slogan sections and spacious stacked prose repeated the community message. | The message felt longer than the information required. | Reduce section spacing and constrain prose; put the welcome and its explanation side by side on wide screens and in reading order on phones. |
-| One selection principle occupied a disproportionately large card. | It implied a priority that the content did not establish. | Give the three principles equal cards using the shared surface treatment. |
-| The ending emphasized exploring stories alongside contacting the team; reach information followed it. | After reading, I had competing next steps. | Keep story exploration earlier, move reach before the ending, and finish with one contact link and concrete reasons to use it. |
+| Before                                                                                                | Viewer effect                                                                    | Implemented refinement                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| “Stories can move a community forward” was the largest introduction.                                  | The sentiment could belong to many brands; I still needed to identify the host.  | Lead with “I'm Haithem Alqahaf,” his role, the existing channel description, and his real portrait.                                          |
+| “From experience to influence” introduced the biography.                                              | It did not tell me whether I would learn about his background or his motivation. | Use “Why I started Ya Hala” above the existing first-person origin story.                                                                    |
+| Large slogan sections and spacious stacked prose repeated the community message.                      | The message felt longer than the information required.                           | Reduce section spacing and constrain prose; put the welcome and its explanation side by side on wide screens and in reading order on phones. |
+| One selection principle occupied a disproportionately large card.                                     | It implied a priority that the content did not establish.                        | Give the three principles equal cards using the shared surface treatment.                                                                    |
+| The ending emphasized exploring stories alongside contacting the team; reach information followed it. | After reading, I had competing next steps.                                       | Keep story exploration earlier, move reach before the ending, and finish with one contact link and concrete reasons to use it.               |
 
 The existing biography, mission, selection standards, most-watched stories, motion controls, and reach disclosures are preserved. No new personal history, endorsement, impact guarantee, or testimonial was invented. The earlier research excluded featured stories, but the working tree already contained a most-watched section; this refinement retains that concurrent work.
 

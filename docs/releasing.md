@@ -12,10 +12,10 @@ A migration must preserve maintainer-authored data and explain any required conf
 
 Apply [Semantic Versioning 2.0.0](https://semver.org/) to that contract. Select the highest required increment in a release batch.
 
-| Change | At 1.0 and later | During 0.y.z development |
-| --- | --- | --- |
-| Compatible fix or small UI refinement | Patch | Patch |
-| Compatible new functionality | Minor | Minor |
+| Change                                                         | At 1.0 and later                     | During 0.y.z development                                          |
+| -------------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------- |
+| Compatible fix or small UI refinement                          | Patch                                | Patch                                                             |
+| Compatible new functionality                                   | Minor                                | Minor                                                             |
 | Breaking route, workflow, configuration, or integration change | Major, with migration/recovery notes | Minor, with explicit breaking-change and migration/recovery notes |
 
 Reset lower components when incrementing a higher component. UI additions follow the functionality rule; visual size does not determine compatibility. Documentation-only changes can accompany the next application release. Routine catalog refreshes and deployments do not automatically require a version change; track their source revision separately. Once a version is released, changed release contents require a new version.
