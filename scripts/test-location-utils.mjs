@@ -1,5 +1,12 @@
+import { fileURLToPath } from 'node:url'
+import { check, resolveConfig } from 'prettier'
 import { inferLocationForVideo, testLocationUtils } from './location-utils.mjs'
-import { addVisitedPlaces } from './site-places-utils.mjs'
+import {
+  addVisitedPlaces,
+  formatSiteConfig,
+  readSiteConfig,
+  siteConfigPath,
+} from './site-places-utils.mjs'
 
 await testLocationUtils()
 
@@ -47,6 +54,20 @@ const added = addVisitedPlaces(siteConfig, [
 ])
 if (added.length !== 1 || added[0].city !== 'Columbus') {
   throw new Error('Expected only missing valid places to be added')
+}
+
+const filepath = fileURLToPath(siteConfigPath)
+const refreshed = await readSiteConfig()
+addVisitedPlaces(refreshed, [
+  { city: "Test 'Aina", state: 'Hawaii', latitude: 21.3, longitude: -157.8 },
+])
+if (
+  !(await check(await formatSiteConfig(refreshed), {
+    ...(await resolveConfig(filepath)),
+    filepath,
+  }))
+) {
+  throw new Error('Expected the refreshed site.yaml to pass format:check')
 }
 
 console.log('Location utilities are valid.')

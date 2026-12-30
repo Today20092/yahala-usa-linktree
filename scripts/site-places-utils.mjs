@@ -1,4 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { format, resolveConfig } from 'prettier'
 import { parse, stringify } from 'yaml'
 
 export const siteConfigPath = new URL('../src/data/site.yaml', import.meta.url)
@@ -61,9 +63,15 @@ const formatSiteYaml = (source) =>
     )
     .replace(/^(\s*updatedAt: )(\d{4}-\d{2}-\d{2})$/m, '$1"$2"')
 
+// CI runs `prettier --check` on site.yaml, so the refresh must write Prettier's format.
+export const formatSiteConfig = async (siteConfig) => {
+  const filepath = fileURLToPath(siteConfigPath)
+  return format(formatSiteYaml(stringify(siteConfig, { lineWidth: 0 })), {
+    ...(await resolveConfig(filepath)),
+    filepath,
+  })
+}
+
 export const writeSiteConfig = async (siteConfig) => {
-  await writeFile(
-    siteConfigPath,
-    formatSiteYaml(stringify(siteConfig, { lineWidth: 0 })),
-  )
+  await writeFile(siteConfigPath, await formatSiteConfig(siteConfig))
 }
