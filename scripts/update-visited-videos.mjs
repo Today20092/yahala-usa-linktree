@@ -176,8 +176,8 @@ const assignmentKey = (assignment) => {
 const serializeAssignments = (assignments) => {
   const lines = [
     '# Assign videos by filling state and optional city.',
-    '# State-only videos appear in every visited city for that state.',
-    '# City videos appear only in the matching city drawer.',
+    '# The state filter includes both state-only and city stories.',
+    '# Choosing a city narrows the list to stories assigned to that city.',
     'videos:',
   ]
 

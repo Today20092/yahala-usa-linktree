@@ -22,8 +22,8 @@ Run once in mobile Chromium and once in Brave with ordinary Shields settings:
 2. Confirm **People reached** and its platform values render before interacting.
 3. Open **QR code**, confirm **Share this page** appears, then close it with the button and Escape.
 4. Scroll to **Places Ya Hala Has Visited**. Confirm map tiles and markers appear; keep the Network panel filtered to failed requests.
-5. Select **Illinois**, confirm its city/story choices appear, and open one story drawer.
-6. Open the **Latest From Ya Hala** action and confirm its YouTube URL is present.
+5. Choose **Illinois** in the state grid. Confirm the Story Browser opens at `/stories?state=Illinois`. Pick a city, check the URL and results, then use Back to restore Illinois. Return home and open a city pin's **Browse stories** link to check both filters.
+6. Check a story card's YouTube link. Return home and confirm the **Latest From Ya Hala** action has a YouTube URL.
 7. Record console errors, failed network requests, blocked CSP directives, and the preview URL. Repeat with JavaScript disabled: reach values, state choices, and the latest-story link must remain in the initial HTML; interactive map and QR dialog may not enhance.
 
 ## 2026-07-16 baseline

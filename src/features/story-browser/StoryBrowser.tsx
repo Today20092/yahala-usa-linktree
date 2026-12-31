@@ -5,7 +5,6 @@ import {
   getFacetedRowModel,
   getFacetedUniqueValues,
   getFilteredRowModel,
-  getSortedRowModel,
   useReactTable,
   type ColumnDef,
 } from '@tanstack/react-table'
@@ -23,12 +22,17 @@ import type { Story } from '@/lib/story-browser'
 import type { VisitedMapPlace } from '@/lib/site-config'
 import { buildStoryMapPlaces } from '@/lib/story-map'
 import StoryMapShell from './StoryMapShell'
-import { isRecentVideo } from '@/lib/video-recency.js'
+import {
+  isRecentVideo,
+  publishedTime,
+  sortVideosByPublishedDate,
+} from '@/lib/video-recency.js'
 import { resolveYoutubeReference } from '@/lib/youtube-video-id.js'
 
 type Props = { stories: Story[]; places: VisitedMapPlace[] }
 const PAGE_SIZE = 24
 const UNASSIGNED_FILTER = 'unassigned'
+const dateFormatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 
 const columns: ColumnDef<Story>[] = [
   {
@@ -38,15 +42,6 @@ const columns: ColumnDef<Story>[] = [
   },
   { accessorKey: 'city', filterFn: 'equals' },
   { accessorKey: 'topic', filterFn: 'equals' },
-  {
-    id: 'published',
-    accessorFn: (story) => {
-      const time = Date.parse(story.published ?? '')
-      return Number.isFinite(time) ? time : undefined
-    },
-    sortingFn: 'basic',
-    sortUndefined: 'last',
-  },
 ]
 
 const readFilters = () => {
@@ -121,16 +116,13 @@ export default function StoryBrowser({ stories, places }: Props) {
     states.includes(filters.state)
   const validCity = !filters.city || cities.includes(filters.city)
   const tableState = React.useMemo(() => {
-    const { state, city, topic, sort } = filters
+    const { state, city, topic } = filters
     const columnFilters = []
     // A city without its parent state is not a valid map link.
     if (state || city) columnFilters.push({ id: 'state', value: state })
     if (city) columnFilters.push({ id: 'city', value: city })
     if (topic) columnFilters.push({ id: 'topic', value: topic })
-    return {
-      columnFilters,
-      sorting: [{ id: 'published', desc: sort === 'newest' }],
-    }
+    return { columnFilters }
   }, [filters])
   const table = useReactTable({
     columns,
@@ -139,14 +131,19 @@ export default function StoryBrowser({ stories, places }: Props) {
     autoResetPageIndex: false,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    getSortedRowModel: getSortedRowModel(),
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
   })
   const rows = table.getRowModel().rows
   const matches = React.useMemo(
-    () => (validState && validCity ? rows.map((row) => row.original) : []),
-    [rows, validState, validCity],
+    () =>
+      validState && validCity
+        ? sortVideosByPublishedDate(
+            rows.map((row) => row.original),
+            filters.sort,
+          )
+        : [],
+    [rows, validState, validCity, filters.sort],
   )
   const mapPlaces = React.useMemo(
     () => (filters.view === 'map' ? buildStoryMapPlaces(places, matches) : []),
@@ -370,11 +367,8 @@ export default function StoryBrowser({ stories, places }: Props) {
                 story.url,
               )?.thumbnailFallback
               const isNew = isRecentVideo(story.published)
-              const date = story.published
-                ? new Intl.DateTimeFormat('en-US', {
-                    dateStyle: 'medium',
-                  }).format(new Date(story.published))
-                : null
+              const time = publishedTime(story.published)
+              const date = time === null ? null : dateFormatter.format(time)
 
               return (
                 <ScrollReveal key={`${story.videoId}-${story.location}`}>

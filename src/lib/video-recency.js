@@ -1,7 +1,7 @@
 // Six weeks keeps the label useful between normal catalog refreshes.
 export const RECENT_VIDEO_DAYS = 42
 
-const publishedTime = (published) => {
+export const publishedTime = (published) => {
   const time = Date.parse(published ?? '')
   return Number.isNaN(time) ? null : time
 }
