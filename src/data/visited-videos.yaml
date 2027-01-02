@@ -2,6 +2,39 @@
 # State-only videos appear in every visited city for that state.
 # City videos appear only in the matching city drawer.
 videos:
+  - videoId: kAcq0uRDL4w
+    state: ""
+    city: ""
+  - videoId: Fd5i2T2NClQ
+    state: ""
+    city: ""
+  - videoId: 0tqJYMVFV6E
+    state: ""
+    city: ""
+  - videoId: ly_nqXbaYaw
+    state: ""
+    city: ""
+  - videoId: bUxg9Lch_CA
+    state: ""
+    city: ""
+  - videoId: 0zxH4u9Zgq4
+    state: ""
+    city: ""
+  - videoId: Iz7zGCOChtw
+    state: ""
+    city: ""
+  - videoId: 5WB_lZOFnAw
+    state: ""
+    city: ""
+  - videoId: TAfLoNVMrnQ
+    state: ""
+    city: ""
+  - videoId: Scs_GLwk0Is
+    state: ""
+    city: ""
+  - videoId: XATNRKFWXbk
+    state: ""
+    city: ""
   - videoId: SG-LUadJN6g
     state: "Michigan"
     city: "Dearborn"
@@ -522,7 +555,7 @@ videos:
     state: "New Jersey"
     city: "Jersey City"
   - videoId: U_pG0dFM7vY
-    state: ""
+    state: "Indiana"
     city: ""
   - videoId: m-Y6ekkbPsI
     state: "Illinois"
